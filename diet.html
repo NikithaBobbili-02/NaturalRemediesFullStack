@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet & Nutrition - Natural Remedies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Common styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4a7c59;
+            --secondary-color: #8cb369;
+            --accent-color: #f4e285;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .home-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .home-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Diet page specific styles */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/diet-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .intro-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto;
+            margin-bottom: 30px;
+        }
+        
+        .principles-section {
+            margin-bottom: 60px;
+        }
+        
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .principle-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .principle-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .principle-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .principle-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .principle-card:hover .principle-img img {
+            transform: scale(1.1);
+        }
+        
+        .principle-content {
+            padding: 25px;
+        }
+        
+        .principle-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .diet-plans-section {
+            margin-bottom: 60px;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            background-color: #f0f0f0;
+            border-radius: 30px;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .diet-plan {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .diet-plan h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .diet-description {
+            margin-bottom: 25px;
+        }
+        
+        .diet-benefits {
+            margin-bottom: 25px;
+        }
+        
+        .diet-benefits h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            list-style-position: inside;
+        }
+        
+        .sample-meals h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .meals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .meal-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .meal-card h5 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .meal-card p {
+            font-size: 0.9rem;
+        }
+        
+        .weight-management-section {
+            margin-bottom: 60px;
+        }
+        
+        .weight-management-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .weight-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .weight-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .weight-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .weight-content {
+            padding: 25px;
+        }
+        
+        .weight-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .testimonials-section {
+            margin-bottom: 60px;
+        }
+        
+        .testimonials-slider {
+            position: relative;
+            overflow: hidden;
+            margin-top: 40px;
+            padding-bottom: 50px;
+        }
+        
+        .testimonials-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 3px solid var(--secondary-color);
+        }
+        
+        .testimonial-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+        
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background-color: var(--primary-color);
+        }
+        
+        .resources-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .resource-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resource-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .resource-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .resource-card p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .resource-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .resource-btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        /* Footer styles */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .intro-section, .resources-section {
+                padding: 25px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Natural Remedies Logo">
+                <h1>Natural Remedies</h1>
+            </div>
+            
+            <button class="mobile-menu-btn">☰</button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="findremedies.html">Find Remedies</a></li>
+                <li><a href="emergencyhelp.html">Emergency Help</a></li>
+                <li><a href="herbalguide.html">Herbal Guide</a></li>
+                <li><a href="chat.php">Chat</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            
+            <a href="index.html" class="home-btn">Back to Home</a>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Diet & Nutrition</h1>
+            <p>Discover natural diet plans, seasonal foods, and herbs for immunity and optimal health.</p>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <section class="intro-section">
+            <h2 class="section-title">Natural Nutrition Philosophy</h2>
+            <div class="intro-text">
+                <p>Natural nutrition focuses on consuming whole, unprocessed foods that nourish the body and support overall health. This approach to eating emphasizes the importance of food quality, seasonal eating, and traditional wisdom about how different foods affect our bodies.</p>
+                <p>By understanding the natural properties of foods and herbs, we can create balanced diets that not only provide essential nutrients but also help prevent disease, boost immunity, and promote longevity.</p>
+            </div>
+        </section>
+        
+        <section class="principles-section">
+            <h2 class="section-title">Natural Diet Principles</h2>
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <div class="principle-img">
+                        <img src="images/seasonal-eating.jpg" alt="Seasonal Eating">
+                    </div>
+                    <div class="principle-content">
+                        <h3>Seasonal Eating</h3>
+                        <p>Consuming foods that are naturally available during specific seasons ensures optimal nutrition and supports the body's changing needs throughout the year.</p>
+                        <p>Spring foods like leafy greens help detoxify after winter, while autumn foods like root vegetables and warming spices prepare the body for colder months.</p>
+                    </div>
+                </div>
+                
+                <div class="principle-card">
+                    <div class="principle-img">
+                        <img src="images/whole-foods.jpg" alt="Whole Foods">
+                    </div>
+                    <div class="principle-content">
+                        <h3>Whole Foods Focus</h3>
+                        <p>Emphasizing unprocessed, whole foods provides the full spectrum of nutrients as nature intended, without artificial additives or preservatives.</p>
+                        <p>Whole foods contain fiber, phytonutrients, and compounds that work synergistically to support health in ways that isolated supplements cannot replicate.</p>
+                    </div>
+                </div>
+                
+                <div class="principle-card">
+                    <div class="principle-img">
+                        <img src="images/food-energetics.jpg" alt="Food Energetics">
+                    </div>
+                    <div class="principle-content">
+                        <h3>Food Energetics</h3>
+                        <p>Traditional systems like Ayurveda and Traditional Chinese Medicine classify foods based on their energetic properties (warming, cooling, drying, moistening).</p>
+                        <p>Understanding these properties helps create balanced meals that support individual constitutions and address specific health concerns.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="diet-plans-section">
+            <h2 class="section-title">Natural Diet Approaches</h2>
+            <div class="tabs">
+                <div class="tab active" data-tab="ayurvedic">Ayurvedic Diet</div>
+                <div class="tab" data-tab="mediterranean">Mediterranean Diet</div>
+                <div class="tab" data-tab="anti-inflammatory">Anti-Inflammatory Diet</div>
+                <div class="tab" data-tab="detox">Seasonal Detox</div>
+            </div>
+            
+            <div class="tab-content active" id="ayurvedic">
+                <div class="diet-plan">
+                    <h3>Ayurvedic Diet</h3>
+                    <p class="diet-description">The Ayurvedic diet is one of the world's oldest healing systems, originating in India over 5,000 years ago. It's based on the concept that health and wellness depend on a delicate balance between mind, body, and spirit. The diet is tailored to your specific body type or dosha (Vata, Pitta, or Kapha) and aims to create harmony within your body.</p>
+                    
+                    <div class="diet-benefits">
+                        <h4>Key Benefits:</h4>
+                        <ul class="benefits-list">
+                            <li>Personalized nutrition based on your unique constitution</li>
+                            <li>Improved digestion and metabolism</li>
+                            <li>Balanced energy levels throughout the day</li>
+                            <li>Reduced inflammation and better immune function</li>
+                            <li>Enhanced mental clarity and emotional balance</li>
+                            <li>Natural detoxification and cleansing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sample-meals">
+                        <h4>Sample Meals by Dosha:</h4>
+                        <div class="meals-grid">
+                            <div class="meal-card">
+                                <h5>Vata Balancing</h5>
+                                <p>Warm oatmeal with ghee, cinnamon, and dates</p>
+                                <p>Sweet potato and ginger soup</p>
+                                <p>Basmati rice with mung dal and cooked vegetables</p>
+                            </div>
+                            
+                            <div class="meal-card">
+                                <h5>Pitta Balancing</h5>
+                                <p>Coconut milk porridge with fresh fruits</p>
+                                <p>Cucumber and mint raita with basmati rice</p>
+                                <p>Steamed vegetables with cilantro-coconut chutney</p>
+                            </div>
+                            
+                            <div class="meal-card">
+                                <h5>Kapha Balancing</h5>
+                                <p>Spiced quinoa with dried fruits and spices</p>
+                                <p>Lentil soup with plenty of warming spices</p>
+                                <p>Steamed greens with ginger and lemon dressing</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="mediterranean">
+                <div class="diet-plan">
+                    <h3>Mediterranean Diet</h3>
+                    <p class="diet-description">The Mediterranean diet is inspired by the traditional eating patterns of countries bordering the Mediterranean Sea. This diet emphasizes plant-based foods, healthy fats (especially olive oil), and moderate consumption of fish, poultry, and dairy. It's not just a diet but a lifestyle that includes regular physical activity and social meals.</p>
+                    
+                    <div class="diet-benefits">
+                        <h4>Key Benefits:</h4>
+                        <ul class="benefits-list">
+                            <li>Reduced risk of heart disease and stroke</li>
+                            <li>Lower inflammation throughout the body</li>
+                            <li>Improved brain function and reduced risk of cognitive decline</li>
+                            <li>Balanced blood sugar and reduced risk of type 2 diabetes</li>
+                            <li>Healthy weight management</li>
+                            <li>Longer lifespan and improved quality of life</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sample-meals">
+                        <h4>Sample Mediterranean Meals:</h4>
+                        <div class="meals-grid">
+                            <div class="meal-card">
+                                <h5>Breakfast</h5>
+                                <p>Greek yogurt with honey, walnuts, and fresh berries</p>
+                                <p>Whole grain toast with avocado and tomato</p>
+                                <p>Vegetable frittata with herbs and feta cheese</p>
+                            </div>
+                            
+                            <div class="meal-card">
+                                <h5>Lunch</h5>
+                                <p>Greek salad with olive oil, feta, and olives</p>
+                                <p>Lentil soup with fresh herbs and lemon</p>
+                                <p>Whole grain pita with hummus and vegetables</p>
+                            </div>
+                            
+                            <div class="meal-card">
+                                <h5>Dinner</h5>
+                                <p>Grilled fish with lemon and herbs</p>
+                                <p>Ratatouille with fresh seasonal vegetables</p>
+                                <p>Quinoa tabbouleh with parsley and mint</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="anti-inflammatory">
+                <div class="diet-plan">
+                    <h3>Anti-Inflammatory Diet</h3>
+                    <p class="diet-description">The anti-inflammatory diet focuses on foods that reduce inflammatory responses in the body. Chronic inflammation is linked to numerous health problems, including heart disease, diabetes, arthritis, and even certain cancers. This diet emphasizes antioxidant-rich foods, healthy fats, and avoids processed foods that can trigger inflammation.</p>
+                    
+                    <div class="diet-benefits">
+                        <h4>Key Benefits:</h4>
+                        <ul class="benefits-list">
+                            <li>Reduced pain and symptoms in inflammatory conditions</li>
+                            <li>Improved joint health and mobility</li>
+                            <li>Enhanced immune system function</li>
+                            <li>Better digestive health</li>
+                            <li>Improved energy levels and reduced fatigue</li>
+                            <li>Potential reduction in risk of chronic diseases</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sample-meals">
+                        <h4>Anti-Inflammatory Food Focus:</h4>
+                        <div class="meals-grid">
+                            <div class="meal-card">
+                                <h5>Powerful Antioxidants</h5>
+                                <p>Berries (especially blueberries)</p>
+                                <p>Dark leafy greens</p>
+                                <p>Turmeric and ginger</p>
+                                <p>Green tea</p>
+                            </div>
+                            
+                            <div class="meal-card">
+                                <h5>Healthy Fats</h5>
+                                <p>Fatty fish (salmon, mackerel)</p>
+                                <p>Avocados</p>
+                                <p>Extra virgin olive oil</p>
+                                <p>Walnuts and flaxseeds</p>
+                            </div>
+                            
+                            <div class="meal-card">
+                                <h5>Sample Meal</h5>
+                                <p>Turmeric-ginger salmon</p>
+                                <p>Sautéed kale with garlic</p>
+                                <p>Quinoa with walnuts and berries</p>
+                                <p>Green tea with lemon</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="detox">
+                <div class="diet-plan">
+                    <h3>Seasonal Detox</h3>
+                    <p class="diet-description">Seasonal detoxification is an ancient practice that aligns with nature's cycles. This approach focuses on gentle cleansing during seasonal transitions to help the body eliminate accumulated toxins and prepare for the changing environmental conditions. Unlike harsh detox programs, seasonal detox emphasizes nourishing foods that support the body's natural detoxification organs.</p>
+                    
+                    <div class="diet-benefits">
+                        <h4>Key Benefits:</h4>
+                        <ul class="benefits-list">
+                            <li>Enhanced liver and kidney function</li>
+                            <li>Improved digestion and elimination</li>
+                            <li>Clearer skin and brighter complexion</li>
+                            <li>Increased energy and mental clarity</li>
+                            <li>Reduced bloating and inflammation</li>
+                            <li>Better adaptation to seasonal changes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sample-meals">
+                        <h4>Seasonal Detox Approaches:</h4>
+                        <div class="meals-grid">
+                            <div class="meal-card">
+                                <h5>Spring Cleanse</h5>
+                                <p>Bitter greens like dandelion and arugula</p>
+                                <p>Fresh herbs like cilantro and parsley</p>
+                                <p>Light soups with spring vegetables</p>
+                                <p>Lemon water and nettle tea</p>
+                            </div>
+                            
+                            <div class="meal-card">
+                                <h5>Fall Reset</h5>
+                                <p>Warming spices like cinnamon and ginger</p>
+                                <p>Root vegetables and squashes</p>
+                                <p>Bone broths and vegetable soups</p>
+                                <p>Warm apple cider vinegar drinks</p>
+                            </div>
+                            
+                            <div class="meal-card">
+                                <h5>Daily Practices</h5>
+                                <p>Start the day with warm lemon water</p>
+                                <p>Incorporate bitter herbs before meals</p>
+                                <p>Eat at least 5 different colored vegetables</p>
+                                <p>Hydrate with herbal teas throughout the day</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="weight-management-section">
+            <h2 class="section-title">Natural Weight Management</h2>
+            <div class="weight-management-grid">
+                <div class="weight-card">
+                    <div class="weight-img">
+                        <img src="images/metabolism.jpg" alt="Metabolism Support">
+                    </div>
+                    <div class="weight-content">
+                        <h3>Metabolism Support</h3>
+                        <p>Natural metabolism boosters can help support healthy weight management without harsh stimulants or crash diets.</p>
+                        <ul>
+                            <li>Green tea contains catechins that may enhance fat burning</li>
+                            <li>Cayenne pepper contains capsaicin that can boost metabolism</li>
+                            <li>Ginger helps improve digestion and reduce inflammation</li>
+                            <li>Apple cider vinegar may help stabilize blood sugar levels</li>
+                            <li>Protein-rich foods increase thermogenesis (calorie burning)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="weight-card">
+                    <div class="weight-img">
+                        <img src="images/mindful-eating.jpg" alt="Mindful Eating">
+                    </div>
+                    <div class="weight-content">
+                        <h3>Mindful Eating Practices</h3>
+                        <p>Mindful eating focuses on developing awareness around food choices, hunger cues, and eating habits.</p>
+                        <ul>
+                            <li>Eat without distractions like TV or smartphones</li>
+                            <li>Chew thoroughly and savor each bite</li>
+                            <li>Pay attention to hunger and fullness signals</li>
+                            <li>Appreciate the colors, smells, and textures of food</li>
+                            <li>Consider the source of your food and be grateful</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="weight-card">
+                    <div class="weight-img">
+                        <img src="images/herbal-support.jpg" alt="Herbal Support">
+                    </div>
+                    <div class="weight-content">
+                        <h3>Herbal Support</h3>
+                        <p>Certain herbs can support healthy weight management by addressing different aspects of metabolism and digestion.</p>
+                        <ul>
+                            <li>Gymnema sylvestre may help reduce sugar cravings</li>
+                            <li>Dandelion supports liver function and reduces water retention</li>
+                            <li>Triphala improves digestion and elimination</li>
+                            <li>Holy basil (Tulsi) helps manage stress-related eating</li>
+                            <li>Cinnamon helps stabilize blood sugar levels</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="testimonials-section">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="testimonials-slider">
+                <div class="testimonials-track">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-img">
+                                <img src="images/testimonial1.jpg" alt="Sarah Johnson">
+                            </div>
+                            <p class="testimonial-text">"Adopting an Ayurvedic diet tailored to my Pitta dosha completely transformed my health. My digestive issues disappeared, my skin cleared up, and I have so much more energy throughout the day."</p>
+                            <p class="testimonial-name">Sarah Johnson</p>
+                            <p class="testimonial-role">Yoga Instructor</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-img">
+                                <img src="images/testimonial2.jpg" alt="Michael Chen">
+                            </div>
+                            <p class="testimonial-text">"The anti-inflammatory diet helped me manage my arthritis pain naturally. After three months, I reduced my medication and can now enjoy activities I thought were no longer possible for me."</p>
+                            <p class="testimonial-name">Michael Chen</p>
+                            <p class="testimonial-role">Retired Teacher</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-img">
+                                <img src="images/testimonial3.jpg" alt="Elena Rodriguez">
+                            </div>
+                            <p class="testimonial-text">"Seasonal eating and regular gentle detoxes have helped me lose weight naturally and maintain it. I'm more in tune with my body's needs and no longer have cravings for processed foods."</p>
+                            <p class="testimonial-name">Elena Rodriguez</p>
+                            <p class="testimonial-role">Graphic Designer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="resources-section">
+            <h2 class="section-title">Helpful Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📚</div>
+                    <h3>Recommended Books</h3>
+                    <p>Explore our curated collection of books on natural nutrition, traditional diets, and herbal medicine.</p>
+                    <a href="#" class="resource-btn">View Books</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🍲</div>
+                    <h3>Recipe Database</h3>
+                    <p>Access hundreds of recipes organized by diet type, health concern, and seasonal ingredients.</p>
+                    <a href="#" class="resource-btn">Browse Recipes</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🌿</div>
+                    <h3>Herb & Spice Guide</h3>
+                    <p>Learn about culinary herbs and spices that enhance both flavor and nutritional value of your meals.</p>
+                    <a href="#" class="resource-btn">Explore Guide</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🎥</div>
+                    <h3>Video Tutorials</h3>
+                    <p>Watch step-by-step cooking demonstrations and educational videos on natural nutrition principles.</p>
+                    <a href="#" class="resource-btn">Watch Videos</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Natural Remedies</h3>
+                <p>Your trusted source for holistic wellness and natural healing solutions.</p>
+                <div class="social-icons">
+                    <a href="#"><span>Facebook</span></a>
+                    <a href="#"><span>Instagram</span></a>
+                    <a href="#"><span>Twitter</span></a>
+                                   </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="findremedies.html">Find Remedies</a>
+                <a href="emergencyhelp.html">Emergency Help</a>
+                <a href="herbalguide.html">Herbal Guide</a>
+                <a href="chat.php">Chat</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="diet.html">Diet & Nutrition</a>
+                <a href="fitness.html">Fitness & Movement</a>
+                <a href="holistic.html">Holistic Practices</a>
+                <a href="healthyage.html">Healthy Aging</a>
+                <a href="mental.html">Mental Wellness</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@naturalremedies.com</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Address: 123 Herbal Way, Wellness City</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Natural Remedies & Holistic Wellness. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Tabs functionality
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // Testimonials slider functionality
+        const testimonialTrack = document.querySelector('.testimonials-track');
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const testimonialDots = document.querySelectorAll('.testimonials-slider .slider-dot');
+        
+        let testimonialIndex = 0;
+        const slideWidth = 100; // 100%
+        
+        // Initialize slider
+        function initTestimonialSlider() {
+            testimonialTrack.style.transform = `translateX(-${testimonialIndex * slideWidth}%)`;
+            updateTestimonialDots();
+        }
+        
+        // Update active dot
+        function updateTestimonialDots() {
+            testimonialDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === testimonialIndex);
+            });
+        }
+        
+        // Event listeners
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                testimonialIndex = index;
+                initTestimonialSlider();
+            });
+        });
+        
+        // Auto slide
+        let testimonialInterval = setInterval(() => {
+            testimonialIndex = (testimonialIndex + 1) % testimonialSlides.length;
+            initTestimonialSlider();
+        }, 6000);
+        
+        // Initialize slider
+        initTestimonialSlider();
+    </script>
+</body>
+</html>

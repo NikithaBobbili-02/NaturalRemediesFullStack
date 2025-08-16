@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Sleep Remedies - Natural Remedies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Common styles from header.php */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4a7c59;
+            --secondary-color: #8cb369;
+            --accent-color: #f4e285;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .home-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .home-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Trending page specific styles */
+        .trending-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/sleep-remedies-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .trending-hero-content {
+            max-width: 800px;
+        }
+        
+        .trending-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .trending-hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .article-meta img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        
+        .article-meta .author {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .article-meta .date {
+            margin-left: 20px;
+        }
+        
+        .article-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .main-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .main-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .main-content h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .main-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .remedy-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .remedy-card {
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .remedy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .remedy-img {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .remedy-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .remedy-card:hover .remedy-img img {
+            transform: scale(1.1);
+        }
+        
+        .remedy-content {
+            padding: 20px;
+        }
+        
+        .remedy-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .remedy-content p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .remedy-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .remedy-btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .fact-box {
+            background-color: #f0f7f4;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .fact-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .quote-box {
+            background-color: #f9f5e3;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .quote-box::before {
+            content: '"';
+            font-size: 5rem;
+            color: rgba(0, 0, 0, 0.1);
+            position: absolute;
+            top: -20px;
+            left: 10px;
+        }
+        
+        .quote-box p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-box .author {
+            font-style: normal;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-top: 15px;
+        }
+        
+        .sleep-routine {
+            background-color: #f0f7f4;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .sleep-routine h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .routine-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .routine-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .step-time {
+            background-color: var(--primary-color);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .step-time .time {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .step-time .period {
+            font-size: 0.8rem;
+        }
+        
+        .step-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .step-content p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .sidebar-widget {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar-widget h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .sidebar-widget h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .related-posts a {
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .related-posts a:last-child {
+            border-bottom: none;
+        }
+        
+        .related-posts a:hover {
+            color: var(--primary-color);
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .tag {
+            background-color: #f0f0f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .tag:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .newsletter-widget {
+            background-color: #f0f7f4;
+        }
+        
+        .newsletter-widget p {
+            margin-bottom: 15px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .newsletter-input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .share-widget {
+            text-align: center;
+        }
+        
+        .share-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .share-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .share-icon:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .cta-section {
+            background-color: #f0f7f4;
+            padding: 60px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .cta-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            margin-bottom: 30px;
+        }
+        
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .cta-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .article-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: -1;
+            }
+            
+            .remedy-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .trending-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .main-content {
+                padding: 25px;
+            }
+            
+            .routine-step {
+                flex-direction: column;
+            }
+            
+            .step-time {
+                margin: 0 auto 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Natural Remedies Logo">
+                <h1>Natural Remedies</h1>
+            </div>
+            
+            <button class="mobile-menu-btn">☰</button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="findremedies.html">Find Remedies</a></li>
+                <li><a href="emergencyhelp.html">Emergency Help</a></li>
+                <li><a href="herbalguide.html">Herbal Guide</a></li>
+                <li><a href="chat.php">Chat</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            
+            <a href="index.html" class="home-btn">Back to Home</a>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="trending-hero">
+        <div class="trending-hero-content">
+            <h1>Natural Sleep Remedies for Better Rest</h1>
+            <p>Discover herbal solutions and bedtime rituals to improve your sleep quality and wake up refreshed.</p>
+        </div>
+    </section>
+    
+    <!-- Article Content -->
+    <div class="container">
+        <div class="article-meta">
+            <img src="images/author2.jpg" alt="Dr. Michael Chen">
+            <div>
+                <span class="author">Dr. Michael Chen</span>
+                <span class="date">Published: July 8, 2023</span>
+            </div>
+        </div>
+        
+        <div class="article-content">
+            <div class="main-content">
+                <h2>The Importance of Quality Sleep</h2>
+                <p>Sleep is essential for our physical health, mental wellbeing, and overall quality of life. During sleep, our bodies repair tissues, consolidate memories, and restore energy. Yet in our fast-paced modern world, quality sleep has become increasingly elusive for many people.</p>
+                
+                <p>According to the Centers for Disease Control and Prevention, about one-third of adults in the United States report not getting enough sleep on a regular basis. Chronic sleep deprivation is linked to numerous health issues, including weakened immunity, increased risk of heart disease and diabetes, impaired cognitive function, and mental health disorders.</p>
+                
+                <div class="fact-box">
+                    <h4>Did You Know?</h4>
+                    <p>Humans spend approximately one-third of their lives sleeping. The average person will sleep for about 26 years over the course of their lifetime!</p>
+                </div>
+                
+                <p>While prescription sleep medications are widely available, they often come with unwanted side effects and the risk of dependency. Fortunately, nature provides us with a variety of gentle yet effective remedies to promote restful sleep. These natural approaches not only help you fall asleep faster but also improve the quality of your sleep without the morning grogginess associated with many sleep medications.</p>
+                
+                <h2>Top Herbal Sleep Remedies</h2>
+                <p>Throughout history, various cultures have turned to herbs to promote relaxation and sleep. Modern research is now confirming what traditional healers have known for centuries—certain herbs contain compounds that can help calm the nervous system and prepare the body for rest.</p>
+                
+                <div class="remedy-cards">
+                    <div class="remedy-card">
+                        <div class="remedy-img">
+                            <img src="images/valerian.jpg" alt="Valerian Root">
+                        </div>
+                        <div class="remedy-content">
+                            <h3>Valerian Root</h3>
+                            <p>Often called "nature's Valium," valerian root contains compounds that interact with GABA receptors in the brain, producing a calming and sedative effect.</p>
+                            <p><strong>How to use:</strong> Take as a tea, tincture, or capsule 30-60 minutes before bedtime. For tea, steep 1 teaspoon of dried root in hot water for 10-15 minutes.</p>
+                            <a href="#" class="remedy-btn">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="remedy-card">
+                        <div class="remedy-img">
+                            <img src="images/chamomile.jpg" alt="Chamomile">
+                        </div>
+                        <div class="remedy-content">
+                            <h3>Chamomile</h3>
+                            <p>This gentle herb contains apigenin, an antioxidant that binds to certain receptors in the brain that may promote sleepiness and reduce insomnia.</p>
+                            <p><strong>How to use:</strong> Enjoy as a tea by steeping 2-3 teaspoons of dried chamomile flowers in hot water for 10 minutes. Add honey if desired.</p>
+                            <a href="#" class="remedy-btn">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="remedy-card">
+                        <div class="remedy-img">
+                            <img src="images/lavender.jpg" alt="Lavender">
+                        </div>
+                        <div class="remedy-content">
+                            <h3>Lavender</h3>
+                            <p>The scent of lavender has been shown to decrease heart rate and blood pressure, creating ideal conditions for sleep. It can also reduce anxiety and improve sleep quality.</p>
+                            <p><strong>How to use:</strong> Place a few drops of lavender essential oil on your pillow, use in a diffuser, or enjoy as a tea before bedtime.</p>
+                            <a href="#" class="remedy-btn">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="remedy-card">
+                        <div class="remedy-img">
+                            <img src="images/passionflower.jpg" alt="Passionflower">
+                        </div>
+                        <div class="remedy-content">
+                            <h3>Passionflower</h3>
+                            <p>This beautiful flowering vine helps increase GABA levels in the brain, reducing brain activity and helping you relax and sleep better.</p>
+                            <p><strong>How to use:</strong> Take as a tea, tincture, or capsule. For tea, steep 1 teaspoon of dried herb in hot water for 10 minutes before bed.</p>
+                            <a href="#" class="remedy-btn">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quote-box">
+                    <p>"Sleep is the golden chain that ties health and our bodies together."</p>
+                    <div class="author">- Thomas Dekker</div>
+                </div>
+                
+                <h2>Creating a Sleep-Inducing Environment</h2>
+                <p>While herbs can be powerful allies for better sleep, they work best when combined with good sleep hygiene practices. Creating the right environment for sleep is essential for getting the rest you need.</p>
+                
+                <ul>
+                    <li><strong>Optimize your bedroom:</strong> Keep your sleeping space cool (around 65°F or 18°C), dark, and quiet. Consider using blackout curtains, eye masks, or white noise machines if needed.</li>
+                    <li><strong>Limit blue light exposure:</strong> The blue light emitted by phones, tablets, and computers can interfere with your body's production of melatonin, the sleep hormone. Try to avoid screens for at least an hour before bed.</li>
+                    <li><strong>Establish a consistent schedule:</strong> Going to bed and waking up at the same time every day helps regulate your body's internal clock.</li>
+                    <li><strong>Create a relaxing bedtime routine:</strong> Signal to your body that it's time to wind down with calming activities like reading, gentle stretching, or meditation.</li>
+                    <li><strong>Watch what you consume:</strong> Avoid caffeine in the afternoon and evening, limit alcohol (which can disrupt sleep quality), and try not to eat heavy meals close to bedtime.</li>
+                </ul>
+                
+                <div class="sleep-routine">
+                    <h3>Ideal Evening Routine for Better Sleep</h3>
+                    <div class="routine-steps">
+                        <div class="routine-step">
+                            <div class="step-time">
+                                <div class="time">7:00</div>
+                                <div class="period">PM</div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Last Call for Caffeine and Heavy Meals</h4>
+                                <p>Finish dinner and avoid caffeine, alcohol, and heavy foods that can disrupt sleep. If you're hungry later, choose sleep-promoting snacks like a small banana with almond butter or a small bowl of cherries.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="routine-step">
+                            <div class="step-time">
+                                <div class="time">8:00</div>
+                                <div class="period">PM</div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Begin Digital Sunset</h4>
+                                <p>Put away electronic devices or use blue light filters. Dim the lights in your home to signal to your body that evening has arrived and it's time to start producing melatonin.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="routine-step">
+                            <div class="step-time">
+                                <div class="time">8:30</div>
+                                <div class="period">PM</div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Prepare Sleep-Promoting Tea</h4>
+                                <p>Brew a cup of chamomile, valerian, or passionflower tea. Sip slowly while reading a book or practicing gentle stretches.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="routine-step">
+                            <div class="step-time">
+                                <div class="time">9:00</div>
+                                <div class="period">PM</div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Take a Warm Bath or Shower</h4>
+                                <p>The drop in body temperature after bathing mimics the natural drop that helps induce sleep. Add a few drops of lavender essential oil for enhanced relaxation.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="routine-step">
+                            <div class="step-time">
+                                <div class="time">9:30</div>
+                                <div class="period">PM</div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Relaxation Practices</h4>
+                                <p>Practice deep breathing, progressive muscle relaxation, or a short meditation to calm your mind and prepare for sleep.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="routine-step">
+                            <div class="step-time">
+                                <div class="time">10:00</div>
+                                <div class="period">PM</div>
+                            </div>
+                            <div class="step-content">
+                                <h4>Lights Out</h4>
+                                <p>Go to bed in your cool, dark, quiet bedroom. If you're not asleep within 20 minutes, get up and do a quiet activity until you feel sleepy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Essential Oils for Sleep</h2>
+                <p>Aromatherapy can be a powerful tool for improving sleep quality. Certain essential oils have sedative properties that can help calm the mind and prepare the body for rest.</p>
+                
+                <ul>
+                    <li><strong>Lavender:</strong> The most studied essential oil for sleep, lavender has been shown to improve sleep quality and reduce anxiety.</li>
+                    <li><strong>Chamomile:</strong> Known for its gentle sedative effects, chamomile essential oil can help calm the mind and promote relaxation.</li>
+                    <li><strong>Bergamot:</strong> This citrus oil has unique calming properties that can reduce stress and improve sleep quality.</li>
+                    <li><strong>Cedarwood:</strong> The woody scent of cedarwood has a grounding effect and can help increase serotonin production, which converts to melatonin in the brain.</li>
+                    <li><strong>Ylang Ylang:</strong> This floral oil helps lower blood pressure and heart rate, creating ideal conditions for sleep.</li>
+                </ul>
+                
+                <p>To use essential oils for sleep, you can:</p>
+                <ul>
+                    <li>Add a few drops to a diffuser in your bedroom</li>
+                    <li>Place 1-2 drops on your pillow</li>
+                    <li>Add to a warm bath before bedtime</li>
+                    <li>Mix with a carrier oil and apply to pulse points</li>
+                </ul>
+                
+                <div class="fact-box">
+                    <h4>Safety Note</h4>
+                    <p>Essential oils are potent and should be used with care. Always dilute them properly before applying to skin, keep away from children and pets, and consult with a healthcare provider if you're pregnant, nursing, or have medical conditions.</p>
+                </div>
+                
+                <h2>Foods That Promote Sleep</h2>
+                <p>What you eat can significantly impact your sleep quality. Certain foods contain nutrients that help promote relaxation and sleep:</p>
+                
+                <ul>
+                    <li><strong>Tart cherries:</strong> Rich in melatonin, the hormone that regulates sleep. Drinking tart cherry juice before bed has been shown to improve sleep duration and quality.</li>
+                    <li><strong>Kiwi:</strong> Contains serotonin and antioxidants that may help improve sleep onset, duration, and efficiency.</li>
+                    <li><strong>Fatty fish:</strong> Salmon, tuna, and mackerel are high in vitamin D and omega-3 fatty acids, which may help improve sleep quality by increasing serotonin production.</li>
+                    <li><strong>Nuts:</strong> Almonds and walnuts contain melatonin and magnesium, which promote muscle relaxation and sleep.</li>
+                    <li><strong>Chamomile tea:</strong> Contains apigenin, an antioxidant that binds to certain receptors in the brain that may promote sleepiness.</li>
+                    <li><strong>Bananas:</strong> Rich in potassium and magnesium, which help relax muscles, and contain tryptophan, which converts to serotonin and melatonin.</li>
+                </ul>
+                
+                <p>Consider incorporating these sleep-promoting foods into your evening routine, but avoid eating large meals close to bedtime, as digestion can interfere with sleep.</p>
+                
+                <h2>When to Seek Professional Help</h2>
+                <p>While natural remedies can be effective for occasional sleep issues, persistent insomnia may require professional attention. Consider consulting a healthcare provider if:</p>
+                
+                <ul>
+                    <li>Your sleep problems persist for more than a month despite trying natural remedies</li>
+                    <li>You experience extreme daytime fatigue or fall asleep at inappropriate times</li>
+                    <li>You snore loudly or gasp for breath during sleep (possible signs of sleep apnea)</li>
+                    <li>Your sleep issues are affecting your daily functioning, mood, or quality of life</li>
+                </ul>
+                
+                <p>Remember that good sleep is essential for overall health and wellbeing. By incorporating these natural remedies and practices into your routine, you can improve both the quantity and quality of your sleep, leading to better health, increased energy, and enhanced quality of life.</p>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-widget">
+                    <h3>Related Articles</h3>
+                    <div class="related-posts">
+                        <a href="trending1.html">Immune Boosting Herbs</a>
+                        <a href="trending3.html">Stress Relief Techniques from Around the World</a>
+                        <a href="#">Meditation Practices for Beginners</a>
+                        <a href="#">Natural Remedies for Anxiety</a>
+                        <a href="#">Creating a Healing Home Environment</a>
+                    </div>
+                </div>
+                
+                <div class="sidebar-widget">
+                    <h3>Popular Tags</h3>
+                    <div class="tags">
+                        <span class="tag">Sleep</span>
+                        <span class="tag">Insomnia</span>
+                        <span class="tag">Herbal Remedies</span>
+                        <span class="tag">Relaxation</span>
+                        <span class="tag">Essential Oils</span>
+                        <span class="tag">Bedtime Routine</span>
+                        <span class="tag">Wellness</span>
+                    </div>
+                </div>
+                
+                <div class="sidebar-widget newsletter-widget">
+                    <h3>Get Wellness Updates</h3>
+                    <p>Subscribe to our newsletter for the latest natural remedies and wellness tips.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+                
+                <div class="sidebar-widget">
+                    <h3>Share This Article</h3>
+                    <div class="share-icons">
+                        <a href="#" class="share-icon">F</a>
+                        <a href="#" class="share-icon">T</a>
+                        <a href="#" class="share-icon">P</a>
+                        <a href="#" class="share-icon">E</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>Ready for Better Sleep?</h2>
+            <p>Explore our herbal guide for more detailed information on sleep-promoting herbs and natural remedies.</p>
+            <a href="herbalguide.html" class="cta-btn">Explore Herbal Guide</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Natural Remedies</h3>
+                <p>Your trusted source for holistic wellness and natural healing solutions.</p>
+                <div class="social-icons">
+                    <a href="#"><span>Facebook</span></a>
+                    <a href="#"><span>Instagram</span></a>
+                    <a href="#"><span>Twitter</span></a>
+                    <a href="#"><span>Pinterest</span></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="findremedies.html">Find Remedies</a>
+                <a href="emergencyhelp.html">Emergency Help</a>
+                <a href="herbalguide.html">Herbal Guide</a>
+                <a href="chat.php">Chat</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="diet.html">Diet & Nutrition</a>
+                <a href="fitness.html">Fitness & Movement</a>
+                <a href="holistic.html">Holistic Practices</a>
+                <a href="healthyage.html">Healthy Aging</a>
+                <a href="mental.html">Mental Wellness</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@naturalremedies.com</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Address: 123 Herbal Way, Wellness City</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Natural Remedies & Holistic Wellness. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

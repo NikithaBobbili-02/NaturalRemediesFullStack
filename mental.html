@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Wellness - Natural Remedies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Common styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4a7c59;
+            --secondary-color: #8cb369;
+            --accent-color: #f4e285;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .home-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .home-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Mental Wellness page specific styles */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/mental-wellness-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .intro-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto;
+            margin-bottom: 30px;
+        }
+        
+        .herbs-section {
+            margin-bottom: 60px;
+        }
+        
+        .herbs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .herb-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .herb-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .herb-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .herb-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .herb-card:hover .herb-img img {
+            transform: scale(1.1);
+        }
+        
+        .herb-content {
+            padding: 25px;
+        }
+        
+        .herb-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .practices-section {
+            margin-bottom: 60px;
+        }
+        
+        .practices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .practice-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .practice-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .practice-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .practice-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .practice-card:hover .practice-img img {
+            transform: scale(1.1);
+        }
+        
+        .practice-content {
+            padding: 25px;
+        }
+        
+        .practice-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .practice-steps {
+            margin-top: 15px;
+        }
+        
+        .practice-steps h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .steps-list {
+            list-style-position: inside;
+        }
+        
+        .steps-list li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .routine-section {
+            margin-bottom: 60px;
+        }
+        
+        .routine-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 40px;
+        }
+        
+        .routine-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .routine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .routine-item {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .routine-time {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .routine-description {
+            font-size: 0.95rem;
+        }
+        
+        .resources-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .resource-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resource-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .resource-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .resource-card p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .resource-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .resource-btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        /* Interactive quiz section */
+        .quiz-section {
+            margin-bottom: 60px;
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 40px;
+        }
+        
+        .quiz-intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-intro h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .quiz-question {
+            margin-bottom: 25px;
+            display: none;
+        }
+        
+        .quiz-question.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        .quiz-option {
+            background-color: #f9f9f9;
+            padding: 12px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .quiz-option.selected {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .quiz-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .quiz-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .quiz-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .quiz-btn.disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .quiz-result {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .result-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .result-description {
+            margin-bottom: 20px;
+        }
+        
+        .restart-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .restart-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Footer styles */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .intro-section, .resources-section, .quiz-container, .routine-card {
+                padding: 25px;
+            }
+            
+            .routine-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Natural Remedies Logo">
+                <h1>Natural Remedies</h1>
+            </div>
+            
+            <button class="mobile-menu-btn">☰</button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="findremedies.html">Find Remedies</a></li>
+                <li><a href="emergencyhelp.html">Emergency Help</a></li>
+                <li><a href="herbalguide.html">Herbal Guide</a></li>
+                <li><a href="chat.php">Chat</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            
+            <a href="index.html" class="home-btn">Back to Home</a>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Mental Wellness</h1>
+            <p>Discover natural approaches to mental health, mindfulness practices, and mood-enhancing herbs for emotional balance and cognitive well-being.</p>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <section class="intro-section">
+            <h2 class="section-title">Natural Mental Wellness</h2>
+            <div class="intro-text">
+                <p>Mental wellness is a vital component of overall health, encompassing emotional, psychological, and social well-being. Natural approaches to mental wellness focus on supporting the mind-body connection through herbs, mindfulness practices, and lifestyle adjustments.</p>
+                <p>These holistic methods can complement conventional treatments, helping to reduce stress, improve mood, enhance cognitive function, and promote emotional resilience. By incorporating these natural practices into your daily routine, you can cultivate a balanced mind and nurture your mental health.</p>
+            </div>
+        </section>
+        
+        <section class="herbs-section">
+            <h2 class="section-title">Mood-Enhancing Herbs</h2>
+            <div class="herbs-grid">
+                <div class="herb-card">
+                    <div class="herb-img">
+                        <img src="images/ashwagandha.jpg" alt="Ashwagandha">
+                    </div>
+                    <div class="herb-content">
+                        <h3>Ashwagandha</h3>
+                        <p>Known as the "Indian Ginseng," Ashwagandha is an adaptogenic herb that helps the body resist physical and mental stress. It has been used for centuries in Ayurvedic medicine to promote mental clarity and emotional balance.</p>
+                        <p>Research suggests that Ashwagandha may help reduce cortisol levels (the stress hormone), improve resistance to stress, and reduce symptoms of anxiety and depression. It may also support cognitive function and memory.</p>
+                        <p>Typical forms include capsules, powders, and tinctures. Start with a low dose and gradually increase as needed. Best taken consistently over time for optimal results.</p>
+                    </div>
+                </div>
+                
+                <div class="herb-card">
+                    <div class="herb-img">
+                        <img src="images/holy-basil.jpg" alt="Holy Basil (Tulsi)">
+                    </div>
+                    <div class="herb-content">
+                        <h3>Holy Basil (Tulsi)</h3>
+                        <p>Revered in India as "The Incomparable One," Holy Basil is considered a sacred plant and powerful adaptogen. It helps the body adapt to stress while promoting mental clarity and emotional balance.</p>
+                        <p>Holy Basil contains compounds that may help reduce stress, anxiety, and depression. It supports cognitive function, enhances memory, and may help protect the brain from age-related decline.</p>
+                        <p>Commonly consumed as a tea, but also available as capsules, tinctures, and powders. The pleasant, mildly spicy flavor makes it an enjoyable daily ritual for stress management and mental wellness.</p>
+                    </div>
+                </div>
+                
+                <div class="herb-card">
+                    <div class="herb-img">
+                        <img src="images/rhodiola.jpg" alt="Rhodiola Rosea">
+                    </div>
+                    <div class="herb-content">
+                        <h3>Rhodiola Rosea</h3>
+                        <p>Growing in cold, mountainous regions of Europe and Asia, Rhodiola is an adaptogenic herb traditionally used to enhance physical and mental performance, especially during times of stress.</p>
+                        <p>Research indicates that Rhodiola may help improve symptoms of stress, fatigue, and burnout. It appears to enhance mental performance under stress, improve mood, and reduce symptoms of mild to moderate depression and anxiety.</p>
+                        <p>Available as capsules, tablets, tinctures, and teas. Often taken in the morning or early afternoon, as it can have energizing effects that might interfere with sleep if taken too late in the day.</p>
+                    </div>
+                </div>
+                
+                <div class="herb-card">
+                    <div class="herb-img">
+                        <img src="images/lemon-balm.jpg" alt="Lemon Balm">
+                    </div>
+                    <div class="herb-content">
+                        <h3>Lemon Balm</h3>
+                        <p>A member of the mint family with a pleasant lemony scent, Lemon Balm has been used since the Middle Ages to reduce stress, improve sleep, and enhance cognitive function.</p>
+                        <p>Lemon Balm contains compounds that interact with GABA receptors in the brain, helping to reduce anxiety and promote relaxation without sedation. It may also improve mood, cognitive performance, and memory.</p>
+                        <p>Most commonly enjoyed as a tea, but also available as capsules, tinctures, and essential oils. The fresh or dried leaves can be added to foods or used in aromatherapy. Its gentle nature makes it suitable for daily use.</p>
+                    </div>
+                </div>
+                
+                <div class="herb-card">
+                    <div class="herb-img">
+                        <img src="images/bacopa.jpg" alt="Bacopa Monnieri">
+                    </div>
+                    <div class="herb-content">
+                        <h3>Bacopa Monnieri</h3>
+                        <p>Used in Ayurvedic medicine for centuries, Bacopa is known as a "brain tonic" that enhances memory, learning, and concentration while reducing anxiety and stress.</p>
+                        <p>Research suggests that Bacopa may help improve memory formation and recall, reduce anxiety and stress, and protect the brain from oxidative damage. It's particularly noted for its potential to enhance cognitive function.</p>
+                        <p>Available as capsules, powders, and tinctures. Traditionally taken with ghee (clarified butter) to enhance absorption. Benefits typically develop gradually over several weeks of consistent use.</p>
+                    </div>
+                </div>
+                
+                <div class="herb-card">
+                    <div class="herb-img">
+                        <img src="images/lavender.jpg" alt="Lavender">
+                    </div>
+                    <div class="herb-content">
+                        <h3>Lavender</h3>
+                        <p>Known for its distinctive purple flowers and soothing fragrance, Lavender has been used for centuries to promote relaxation, reduce anxiety, and improve sleep quality.</p>
+                        <p>Lavender contains compounds that may help reduce anxiety, improve mood, and enhance sleep quality. Clinical studies have shown that lavender oil capsules can be as effective as some conventional treatments for anxiety.</p>
+                        <p>Used in various forms including essential oils for aromatherapy, teas, tinctures, and capsules. Lavender essential oil can be diffused, applied topically (when properly diluted), or used in bath products for relaxation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="practices-section">
+            <h2 class="section-title">Mindfulness Practices</h2>
+            <div class="practices-grid">
+                <div class="practice-card">
+                    <div class="practice-img">
+                        <img src="images/meditation.jpg" alt="Meditation">
+                    </div>
+                    <div class="practice-content">
+                        <h3>Meditation</h3>
+                        <p>Meditation is a practice that involves focusing the mind on a particular object, thought, or activity to train attention and awareness. Regular meditation has been shown to reduce stress, anxiety, and depression while improving focus, emotional regulation, and overall well-being.</p>
+                        <div class="practice-steps">
+                            <h4>Simple Meditation Practice:</h4>
+                            <ol class="steps-list">
+                                <li>Find a quiet, comfortable place to sit</li>
+                                <li>Set a timer for 5-10 minutes</li>
+                                <li>Sit with your spine straight but not rigid</li>
+                                <li>Close your eyes or maintain a soft gaze</li>
+                                <li>Focus on your breath, noticing the sensation of breathing</li>
+                                <li>When your mind wanders, gently bring attention back to your breath</li>
+                                <li>Continue this practice daily, gradually increasing the time</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="practice-img">
+                        <img src="images/forest-bathing.jpg" alt="Forest Bathing">
+                    </div>
+                    <div class="practice-content">
+                        <h3>Forest Bathing</h3>
+                        <p>Forest bathing, or "shinrin-yoku," is a Japanese practice of immersing oneself in the atmosphere of the forest. Research shows that spending time among trees can reduce stress hormones, lower blood pressure, improve mood, and boost immune function.</p>
+                        <div class="practice-steps">
+                            <h4>How to Practice Forest Bathing:</h4>
+                            <ol class="steps-list">
+                                <li>Find a forested area or park with trees</li>
+                                <li>Leave behind technology and distractions</li>
+                                <li>Walk slowly, without a destination in mind</li>
+                                <li>Engage all your senses - notice sounds, smells, textures</li>
+                                <li>Breathe deeply, taking in the forest air</li>
+                                <li>Sit quietly and observe the natural environment</li>
+                                <li>Spend at least 20 minutes in this mindful state</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="practice-img">
+                        <img src="images/journaling.jpg" alt="Journaling">
+                    </div>
+                    <div class="practice-content">
+                        <h3>Mindful Journaling</h3>
+                        <p>Mindful journaling combines the benefits of mindfulness with the therapeutic effects of writing. This practice helps process emotions, gain insights, reduce stress, and increase self-awareness. Regular journaling has been linked to improved mental health and emotional resilience.</p>
+                        <div class="practice-steps">
+                            <h4>Journaling Prompts to Try:</h4>
+                            <ul class="steps-list">
+                                <li>What am I feeling in my body right now?</li>
+                                <li>What are three things I'm grateful for today?</li>
+                                <li>What challenged me today and what did I learn from it?</li>
+                                <li>How did I practice self-care today?</li>
+                                <li>What brought me joy or peace today?</li>
+                                <li>What is one small step I can take tomorrow to improve my well-being?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="practice-img">
+                        <img src="images/breathwork.jpg" alt="Breathwork">
+                    </div>
+                    <div class="practice-content">
+                        <h3>Breathwork</h3>
+                        <p>Breathwork refers to various breathing exercises that can quickly shift your mental state, reduce stress, and promote relaxation. The breath is a powerful tool for regulating the nervous system and can be used anywhere, anytime to manage anxiety and improve focus.</p>
+                        <div class="practice-steps">
+                            <h4>4-7-8 Breathing Technique:</h4>
+                            <ol class="steps-list">
+                                <li>Sit comfortably with your back straight</li>
+                                <li>Place the tip of your tongue against the ridge behind your upper front teeth</li>
+                                <li>Exhale completely through your mouth, making a whoosh sound</li>
+                                <li>Close your mouth and inhale quietly through your nose for 4 counts</li>
+                                <li>Hold your breath for 7 counts</li>
+                                <li>Exhale completely through your mouth for 8 counts</li>
+                                <li>Repeat this cycle 3-4 times</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="routine-section">
+            <h2 class="section-title">Daily Mental Wellness Routine</h2>
+            <div class="routine-card">
+                <h3>Sample Daily Routine for Mental Balance</h3>
+                <div class="routine-grid">
+                    <div class="routine-item">
+                        <div class="routine-time">Morning (6-8 AM)</div>
+                        <div class="routine-description">
+                            <p>Begin with 5 minutes of deep breathing</p>
+                            <p>Drink warm lemon water with a pinch of turmeric</p>
+                            <p>10-15 minutes of gentle movement or yoga</p>
+                            <p>5-minute gratitude journaling</p>
+                        </div>
+                    </div>
+                    
+                    <div class="routine-item">
+                        <div class="routine-time">Mid-Morning (10 AM)</div>
+                        <div class="routine-description">
+                            <p>Cup of adaptogenic tea (Ashwagandha or Holy Basil)</p>
+                            <p>2-minute mindful break: focus on sensations</p>
+                            <p>Prioritize most important tasks for the day</p>
+                        </div>
+                    </div>
+                    
+                    <div class="routine-item">
+                        <div class="routine-time">Afternoon (1-2 PM)</div>
+                        <div class="routine-description">
+                            <p>Mindful lunch away from screens</p>
+                            <p>10-minute walk outdoors, preferably in nature</p>
+                            <p>3 minutes of conscious breathing</p>
+                        </div>
+                    </div>
+                    
+                    <div class="routine-item">
+                        <div class="routine-time">Late Afternoon (4 PM)</div>
+                        <div class="routine-description">
+                            <p>Second cup of herbal tea (Lemon Balm or Rhodiola)</p>
+                            <p>5-minute break to stretch and reset</p>
+                            <p>Check in with your emotional state</p>
+                        </div>
+                    </div>
+                    
+                    <div class="routine-item">
+                        <div class="routine-time">Evening (7-9 PM)</div>
+                        <div class="routine-description">
+                            <p>Digital sunset: reduce screen time</p>
+                            <p>15-20 minutes of meditation or gentle yoga</p>
+                            <p>Relaxing activity (reading, bath, gentle music)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="routine-item">
+                        <div class="routine-time">Before Bed (9-10 PM)</div>
+                        <div class="routine-description">
+                            <p>Cup of calming tea (Chamomile or Lavender)</p>
+                            <p>Reflection journaling: 3 positive moments from the day</p>
+                            <p>Gentle stretching and deep breathing</p>
+                            <p>Lavender essential oil diffusion for sleep</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="quiz-section">
+            <h2 class="section-title">Mental Wellness Assessment</h2>
+            <div class="quiz-container">
+                <div class="quiz-intro">
+                    <h3>Discover Your Mental Wellness Profile</h3>
+                    <p>Take this quick assessment to identify areas where you might benefit from natural mental wellness practices. This is not a diagnostic tool but a starting point for your wellness journey.</p>
+                </div>
+                
+                <div class="quiz-question active" data-question="1">
+                    <div class="question-text">1. How would you rate your overall stress level in the past month?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-score="1">Very low - I rarely feel stressed</div>
+                        <div class="quiz-option" data-score="2">Low - I occasionally feel stressed</div>
+                        <div class="quiz-option" data-score="3">Moderate - I feel stressed about half the time</div>
+                        <div class="quiz-option" data-score="4">High - I frequently feel stressed</div>
+                        <div class="quiz-option" data-score="5">Very high - I feel stressed most of the time</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" data-question="2">
+                    <div class="question-text">2. How would you describe your sleep quality?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-score="1">Excellent - I sleep soundly and wake refreshed</div>
+                        <div class="quiz-option" data-score="2">Good - I generally sleep well with occasional disruptions</div>
+                        <div class="quiz-option" data-score="3">Fair - My sleep is inconsistent</div>
+                        <div class="quiz-option" data-score="4">Poor - I often have trouble falling or staying asleep</div>
+                        <div class="quiz-option" data-score="5">Very poor - I struggle with sleep most nights</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" data-question="3">
+                    <div class="question-text">3. How often do you engage in mindfulness practices (meditation, deep breathing, etc.)?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-score="5">Never</div>
+                        <div class="quiz-option" data-score="4">Rarely (a few times a month)</div>
+                        <div class="quiz-option" data-score="3">Sometimes (once a week)</div>
+                        <div class="quiz-option" data-score="2">Often (several times a week)</div>
+                        <div class="quiz-option" data-score="1">Daily</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" data-question="4">
+                    <div class="question-text">4. How would you rate your ability to focus and concentrate?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-score="1">Excellent - I can focus for long periods without distraction</div>
+                        <div class="quiz-option" data-score="2">Good - I generally maintain focus with occasional lapses</div>
+                        <div class="quiz-option" data-score="3">Fair - I sometimes struggle to maintain focus</div>
+                        <div class="quiz-option" data-score="4">Poor - I frequently have trouble concentrating</div>
+                        <div class="quiz-option" data-score="5">Very poor - I find it very difficult to focus most of the time</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" data-question="5">
+                    <div class="question-text">5. How often do you spend time in nature?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-score="5">Rarely or never</div>
+                        <div class="quiz-option" data-score="4">A few times a month</div>
+                        <div class="quiz-option" data-score="3">Once a week</div>
+                        <div class="quiz-option" data-score="2">Several times a week</div>
+                        <div class="quiz-option" data-score="1">Daily</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-buttons">
+                    <button class="quiz-btn prev-btn disabled">Previous</button>
+                    <button class="quiz-btn next-btn">Next</button>
+                </div>
+                
+                <div class="quiz-result">
+                    <h3 class="result-title">Your Mental Wellness Profile</h3>
+                    <p class="result-description"></p>
+                    <button class="restart-btn">Retake Assessment</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="resources-section">
+            <h2 class="section-title">Mental Wellness Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📚</div>
+                    <h3>Recommended Books</h3>
+                    <p>Explore our curated collection of books on mental wellness, mindfulness, and natural approaches to emotional health.</p>
+                    <a href="#" class="resource-btn">View Books</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🎧</div>
+                    <h3>Guided Meditations</h3>
+                    <p>Access our library of guided meditations for stress relief, better sleep, anxiety reduction, and more.</p>
+                    <a href="#" class="resource-btn">Listen Now</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🌿</div>
+                    <h3>Herbal Formulations</h3>
+                    <p>Learn how to prepare teas, tinctures, and other herbal preparations for mental wellness support.</p>
+                    <a href="#" class="resource-btn">Explore Recipes</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🧠</div>
+                    <h3>Mental Health Support</h3>
+                    <p>Find information about professional mental health resources and when to seek additional support.</p>
+                    <a href="#" class="resource-btn">Learn More</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Natural Remedies</h3>
+                <p>Your trusted source for holistic wellness and natural healing solutions.</p>
+                <div class="social-icons">
+                    <a href="#"><span>Facebook</span></a>
+                    <a href="#"><span>Instagram</span></a>
+                    <a href="#"><span>Twitter</span></a>
+                    <a href="#"><span>Pinterest</span></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="findremedies.html">Find Remedies</a>
+                <a href="emergencyhelp.html">Emergency Help</a>
+                <a href="herbalguide.html">Herbal Guide</a>
+                <a href="chat.php">Chat</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="diet.html">Diet & Nutrition</a>
+                <a href="fitness.html">Fitness & Movement</a>
+                <a href="holistic.html">Holistic Practices</a>
+                <a href="healthyage.html">Healthy Aging</a>
+                <a href="mental.html">Mental Wellness</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@naturalremedies.com</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Address: 123 Herbal Way, Wellness City</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Natural Remedies & Holistic Wellness. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Quiz functionality
+        const quizQuestions = document.querySelectorAll('.quiz-question');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const quizResult = document.querySelector('.quiz-result');
+        const resultDescription = document.querySelector('.result-description');
+        const restartBtn = document.querySelector('.restart-btn');
+        
+        let currentQuestion = 1;
+        let totalQuestions = quizQuestions.length;
+        let userScores = {};
+        
+        // Initialize quiz
+        function initQuiz() {
+            currentQuestion = 1;
+            userScores = {};
+            
+            quizQuestions.forEach(question => {
+                question.classList.remove('active');
+                
+                // Reset selected options
+                const options = question.querySelectorAll('.quiz-option');
+                options.forEach(option => {
+                    option.classList.remove('selected');
+                });
+            });
+            
+            quizQuestions[0].classList.add('active');
+            prevBtn.classList.add('disabled');
+            nextBtn.textContent = 'Next';
+            quizResult.style.display = 'none';
+        }
+        
+        // Handle option selection
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const questionNumber = this.closest('.quiz-question').getAttribute('data-question');
+                const score = parseInt(this.getAttribute('data-score'));
+                
+                // Remove selected class from all options in this question
+                const options = this.closest('.quiz-options').querySelectorAll('.quiz-option');
+                options.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                
+                // Store user's score for this question
+                userScores[questionNumber] = score;
+            });
+        });
+        
+        // Navigate to previous question
+        prevBtn.addEventListener('click', function() {
+            if (currentQuestion > 1) {
+                quizQuestions.forEach(question => question.classList.remove('active'));
+                currentQuestion--;
+                document.querySelector(`.quiz-question[data-question="${currentQuestion}"]`).classList.add('active');
+                
+                // Update button states
+                nextBtn.textContent = 'Next';
+                if (currentQuestion === 1) {
+                    prevBtn.classList.add('disabled');
+                }
+            }
+        });
+        
+        // Navigate to next question or show results
+        nextBtn.addEventListener('click', function() {
+            const currentQuestionEl = document.querySelector(`.quiz-question[data-question="${currentQuestion}"]`);
+            
+            // Check if an option is selected for the current question
+            const selectedOption = currentQuestionEl.querySelector('.quiz-option.selected');
+            if (!selectedOption && nextBtn.textContent !== 'See Results') {
+                alert('Please select an option before proceeding.');
+                return;
+            }
+            
+            if (currentQuestion < totalQuestions) {
+                quizQuestions.forEach(question => question.classList.remove('active'));
+                currentQuestion++;
+                document.querySelector(`.quiz-question[data-question="${currentQuestion}"]`).classList.add('active');
+                
+                // Update button states
+                prevBtn.classList.remove('disabled');
+                if (currentQuestion === totalQuestions) {
+                    nextBtn.textContent = 'See Results';
+                }
+            } else {
+                // Show results
+                showResults();
+            }
+        });
+        
+        // Show quiz results
+        function showResults() {
+            // Calculate total score
+            let totalScore = 0;
+            let answeredQuestions = 0;
+            
+            for (const question in userScores) {
+                totalScore += userScores[question];
+                answeredQuestions++;
+            }
+            
+            // Ensure all questions were answered
+            if (answeredQuestions < totalQuestions) {
+                alert('Please answer all questions before seeing your results.');
+                return;
+            }
+            
+            // Hide questions and show result
+            quizQuestions.forEach(question => question.classList.remove('active'));
+            quizResult.style.display = 'block';
+            
+            // Determine result based on average score
+            const averageScore = totalScore / totalQuestions;
+            let resultText = '';
+            
+            if (averageScore < 2) {
+                resultText = 'Your mental wellness appears to be in excellent shape! You're already incorporating many positive practices. Continue with your current routine and consider exploring new mindfulness techniques to further enhance your well-being.';
+            } else if (averageScore < 3) {
+                resultText = 'Your mental wellness is generally good. You have established some healthy practices, but there may be areas where you could benefit from additional support. Consider incorporating more regular mindfulness practices and perhaps exploring adaptogenic herbs like Ashwagandha or Holy Basil.';
+            } else if (averageScore < 4) {
+                resultText = 'Your mental wellness could benefit from more attention. Consider establishing a daily mindfulness routine, spending more time in nature, and exploring herbs like Lemon Balm or Rhodiola that may help with stress and mood. Regular gentle exercise and improved sleep habits could also be beneficial.';
+            } else {
+                resultText = 'Your responses suggest you may be experiencing significant stress or challenges with mental wellness. Prioritizing self-care is important. Consider implementing the daily mental wellness routine outlined on this page, exploring supportive herbs, and establishing regular mindfulness practices. It may also be beneficial to speak with a healthcare provider about additional support.';
+            }
+            
+            resultDescription.textContent = resultText;
+        }
+        
+        // Restart quiz
+        restartBtn.addEventListener('click', initQuiz);
+        
+        // Initialize quiz on page load
+        initQuiz();
+    </script>
+</body>
+</html>

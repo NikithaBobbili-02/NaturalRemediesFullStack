@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Help - Natural Remedies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Common styles from header.php */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4a7c59;
+            --secondary-color: #8cb369;
+            --accent-color: #f4e285;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .home-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .home-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Emergency Help page specific styles */
+        .emergency-hero {
+            background: linear-gradient(rgba(231, 76, 60, 0.8), rgba(231, 76, 60, 0.8)), url('images/emergency-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .emergency-hero-content {
+            max-width: 800px;
+        }
+        
+        .emergency-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .emergency-hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .emergency-disclaimer {
+            background-color: #fef2f2;
+            border-left: 4px solid var(--danger-color);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .emergency-disclaimer h3 {
+            color: var(--danger-color);
+            margin-bottom: 10px;
+        }
+        
+        .emergency-disclaimer p {
+            font-size: 0.95rem;
+        }
+        
+        .emergency-call {
+            display: flex;
+            align-items: center;
+            background-color: var(--danger-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .emergency-call-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+        
+        .emergency-call-content h3 {
+            margin-bottom: 5px;
+        }
+        
+        .emergency-call-content p {
+            font-size: 0.95rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .emergency-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .emergency-tab {
+            padding: 12px 20px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .emergency-tab:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .emergency-tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .emergency-content {
+            display: none;
+        }
+        
+        .emergency-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .emergency-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        
+        .emergency-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .emergency-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .emergency-title h2 {
+            margin-bottom: 5px;
+        }
+        
+        .emergency-title p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .emergency-body {
+            padding: 30px;
+        }
+        
+        .emergency-steps {
+            counter-reset: step-counter;
+            margin-bottom: 30px;
+        }
+        
+        .emergency-step {
+            display: flex;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .step-number {
+            counter-increment: step-counter;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-number::before {
+            content: counter(step-counter);
+        }
+        
+        .step-content {
+            flex-grow: 1;
+        }
+        
+        .step-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .step-content p {
+            margin-bottom: 10px;
+        }
+        
+        .step-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .emergency-note {
+            background-color: #fff8e1;
+            border-left: 4px solid var(--warning-color);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .emergency-note h4 {
+            color: var(--warning-color);
+            margin-bottom: 10px;
+        }
+        
+        .herbal-remedies {
+            background-color: #f0f7f4;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .herbal-remedies h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .herbal-remedies ul {
+            padding-left: 20px;
+        }
+        
+        .herbal-remedies li {
+            margin-bottom: 10px;
+        }
+        
+        .prevention-tips {
+            margin-top: 30px;
+        }
+        
+        .prevention-tips h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .prevention-tips ul {
+            padding-left: 20px;
+        }
+        
+        .prevention-tips li {
+            margin-bottom: 10px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .emergency-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .emergency-tabs {
+                flex-direction: column;
+            }
+            
+            .emergency-step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Natural Remedies Logo">
+                <h1>Natural Remedies</h1>
+            </div>
+            
+            <button class="mobile-menu-btn">☰</button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="findremedies.html">Find Remedies</a></li>
+                <li><a href="emergencyhelp.html">Emergency Help</a></li>
+                <li><a href="herbalguide.html">Herbal Guide</a></li>
+                <li><a href="chat.php">Chat</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            
+            <a href="index.html" class="home-btn">Back to Home</a>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="emergency-hero">
+        <div class="emergency-hero-content">
+            <h1>Emergency Help Guide</h1>
+            <p>Step-by-step guidance for common emergency situations with natural remedies for after-care.</p>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="emergency-disclaimer">
+            <h3>Important Disclaimer</h3>
+            <p>This guide is not a substitute for professional medical care. In case of serious emergencies, always call emergency services (911 in the US) first. The natural remedies suggested here are for after-care or for minor situations only.</p>
+        </div>
+        
+        <div class="emergency-call">
+            <div class="emergency-call-icon">📞</div>
+            <div class="emergency-call-content">
+                <h3>Emergency Services: 911</h3>
+                <p>For life-threatening emergencies, call emergency services immediately.</p>
+            </div>
+        </div>
+        
+        <div class="emergency-tabs">
+            <div class="emergency-tab active" data-tab="choking">Choking</div>
+            <div class="emergency-tab" data-tab="heart-attack">Heart Attack</div>
+            <div class="emergency-tab" data-tab="snake-bite">Snake Bite</div>
+            <div class="emergency-tab" data-tab="burns">Burns</div>
+            <div class="emergency-tab" data-tab="bleeding">Bleeding</div>
+            <div class="emergency-tab" data-tab="fracture">Fracture</div>
+        </div>
+        
+        <div class="emergency-content active" id="choking">
+            <div class="emergency-card">
+                <div class="emergency-header">
+                    <div class="emergency-icon">🫁</div>
+                    <div class="emergency-title">
+                        <h2>Choking Emergency</h2>
+                        <p>What to do when someone is choking</p>
+                    </div>
+                </div>
+                
+                <div class="emergency-body">
+                    <div class="emergency-steps">
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Recognize the Signs</h3>
+                                <p>Look for these signs of choking:</p>
+                                <ul>
+                                    <li>Inability to speak or make sounds</li>
+                                    <li>Difficulty breathing</li>
+                                    <li>Clutching the throat</li>
+                                    <li>Panic or distress</li>
+                                    <li>Bluish color to the lips or skin</li>
+                                </ul>
+                                <p>Ask the person "Are you choking?" If they nod yes and cannot speak, act immediately.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Perform Back Blows</h3>
+                                <p>For adults and children over 1 year:</p>
+                                <ol>
+                                    <li>Stand behind the person and slightly to one side.</li>
+                                    <li>Support their chest with one hand and lean them forward.</li>
+                                    <li>Give up to 5 sharp blows between the shoulder blades with the heel of your hand.</li>
+                                    <li>Check if the obstruction has cleared after each blow.</li>
+                                </ol>
+                                <img src="images/emergency/back-blows.jpg" alt="Back Blows Technique" class="step-image">
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Perform Abdominal Thrusts (Heimlich Maneuver)</h3>
+                                <p>If back blows don't work:</p>
+                                <ol>
+                                    <li>Stand behind the person and wrap your arms around their waist.</li>
+                                    <li>Make a fist with one hand and place it just above the person's navel (belly button).</li>
+                                    <li>Grab your fist with your other hand.</li>
+                                    <li>Pull inward and upward with quick, forceful thrusts.</li>
+                                    <li>Perform up to 5 abdominal thrusts.</li>
+                                </ol>
+                                <img src="images/emergency/heimlich.jpg" alt="Heimlich Maneuver" class="step-image">
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Continue Until Obstruction Clears</h3>
+                                <p>Alternate between 5 back blows and 5 abdominal thrusts until:</p>
+                                <ul>
+                                    <li>The object is forced out</li>
+                                    <li>The person starts to breathe or cough</li>
+                                    <li>The person becomes unconscious (proceed to next step)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>If the Person Becomes Unconscious</h3>
+                                <ol>
+                                    <li>Carefully lower them to the ground.</li>
+                                    <li>Call emergency services (911) immediately or ask someone else to call.</li>
+                                    <li>Begin CPR if you are trained. The chest compressions may help dislodge the object.</li>
+                                </ol>
+                                <div class="emergency-note">
+                                    <h4>Important</h4>
+                                    <p>If you're not trained in CPR, provide chest compressions only: Push hard and fast in the center of the chest at a rate of 100-120 compressions per minute until help arrives.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="herbal-remedies">
+                        <h3>After-Care Herbal Remedies</h3>
+                        <p>After a choking incident, the throat may be sore or irritated. These natural remedies can help soothe the throat:</p>
+                        <ul>
+                            <li><strong>Honey and Warm Water:</strong> Mix 1 tablespoon of raw honey in warm water to soothe irritated throat tissues.</li>
+                            <li><strong>Marshmallow Root Tea:</strong> This herb creates a mucilage that coats and soothes the throat. Steep 1-2 teaspoons in hot water for 10 minutes.</li>
+                            <li><strong>Slippery Elm:</strong> Available as lozenges or powder, it creates a soothing film over irritated tissues.</li>
+                            <li><strong>Licorice Root Tea:</strong> Has anti-inflammatory properties that can help reduce throat irritation.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="prevention-tips">
+                        <h3>Prevention Tips</h3>
+                        <ul>
+                            <li>Cut food into small pieces and chew thoroughly before swallowing.</li>
+                            <li>Avoid talking, laughing, or moving around excessively while eating.</li>
+                            <li>Be cautious with foods that pose choking hazards, such as nuts, grapes, hot dogs, and hard candies.</li>
+                            <li>Supervise young children while eating and avoid giving them foods that pose choking risks.</li>
+                            <li>Avoid excessive alcohol consumption before and during meals, as it can impair swallowing reflexes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="emergency-content" id="heart-attack">
+            <div class="emergency-card">
+                <div class="emergency-header">
+                    <div class="emergency-icon">❤️</div>
+                    <div class="emergency-title">
+                        <h2>Heart Attack Emergency</h2>
+                        <p>Recognizing and responding to a heart attack</p>
+                    </div>
+                </div>
+                
+                <div class="emergency-body">
+                    <div class="emergency-steps">
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Recognize the Signs</h3>
+                                <p>Heart attack symptoms can vary, especially between men and women. Common signs include:</p>
+                                <ul>
+                                    <li>Chest pain or pressure that may spread to the arm, jaw, neck, or back</li>
+                                    <li>Shortness of breath</li>
+                                    <li>Cold sweat, nausea, or lightheadedness</li>
+                                    <li>Extreme fatigue</li>
+                                    <li>Women may experience less obvious symptoms like upper back pain, jaw pain, or unusual fatigue</li>
+                                </ul>
+                                <div class="emergency-note">
+                                    <h4>Important</h4>
+                                    <p>Not all heart attacks begin with sudden, crushing chest pain. Some start slowly with mild pain or discomfort.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Call Emergency Services Immediately</h3>
+                                <p>If you suspect someone is having a heart attack:</p>
+                                <ol>
+                                    <li>Call 911 or your local emergency number right away.</li>
+                                    <li>Don't wait to see if symptoms go away on their own.</li>
+                                    <li>Every minute matters - early treatment can prevent heart damage.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Help the Person Take Aspirin (if available and not allergic)</h3>
+                                <p>If the person is not allergic to aspirin and it's readily available:</p>
+                                <ol>
+                                    <li>Have them chew one adult aspirin (325 mg) or 4 low-dose aspirin (81 mg each).</li>
+                                    <li>Chewing the aspirin gets it into the bloodstream faster than swallowing it whole.</li>
+                                </ol>
+                                <div class="emergency-note">
+                                    <h4>Important</h4>
+                                    <p>Do not give aspirin if the person is allergic to it or if emergency dispatcher advises against it.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Help the Person Rest Comfortably</h3>
+                                <ol>
+                                    <li>Have the person sit or lie down in a comfortable position.</li>
+                                    <li>Loosen any tight clothing, especially around the neck or waist.</li>
+                                    <li>If the person is conscious, have them rest in a half-sitting position with knees bent and head and shoulders supported.</li>
+                                </ol>
+                                <img src="images/emergency/heart-attack-position.jpg" alt="Comfortable Position During Heart Attack" class="step-image">
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Monitor and Be Ready to Perform CPR</h3>
+                                <p>If the person becomes unconscious:</p>
+                                <ol>
+                                    <li>Check for breathing and pulse.</li>
+                                    <li>If there's no breathing or pulse, begin CPR if you're trained.</li>
+                                    <li>If an automated external defibrillator (AED) is available, use it following the device instructions.</li>
+                                </ol>
+                                <div class="emergency-note">
+                                    <h4>Important</h4>
+                                    <p>If you're not trained in CPR, the emergency dispatcher can guide you through chest compressions until help arrives.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="herbal-remedies">
+                        <h3>After-Care and Prevention Herbal Support</h3>
+                        <p><strong>Note:</strong> These remedies are for long-term heart health support AFTER medical treatment, not for use during a heart attack emergency.</p>
+                        <ul>
+                            <li><strong>Hawthorn:</strong> Traditionally used to support heart function and circulation. Can be taken as a tea or tincture.</li>
+                            <li><strong>Garlic:</strong> May help reduce cholesterol and blood pressure. Include fresh garlic in your diet or take aged garlic extract supplements.</li>
+                            <li><strong>Turmeric:</strong> Contains curcumin, which has anti-inflammatory properties that may benefit heart health.</li>
+                            <li><strong>Omega-3 Fatty Acids:</strong> Found in flaxseeds, chia seeds, and walnuts, they support heart health.</li>
+                            <li><strong>Green Tea:</strong> Contains catechins that may help reduce cholesterol and improve blood vessel function.</li>
+                        </ul>
+                        <div class="emergency-note">
+                            <h4>Important</h4>
+                            <p>Always consult with a healthcare provider before starting any herbal supplements, especially if you have heart disease or are taking medications.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="prevention-tips">
+                        <h3>Heart Attack Prevention Tips</h3>
+                        <ul>
+                            <li>Maintain a heart-healthy diet rich in fruits, vegetables, whole grains, and lean proteins.</li>
+                            <li>Exercise regularly - aim for at least 150 minutes of moderate activity per week.</li>
+                            <li>Quit smoking and avoid secondhand smoke.</li>
+                            <li>Manage stress through meditation, yoga, or other relaxation techniques.</li>
+                            <li>Control conditions that increase heart attack risk, such as high blood pressure, high cholesterol, and diabetes.</li>
+                            <li>Maintain a healthy weight.</li>
+                            <li>Limit alcohol consumption.</li>
+                            <li>Get regular check-ups and know your numbers (blood pressure, cholesterol, blood sugar).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="emergency-content" id="snake-bite">
+            <div class="emergency-card">
+                <div class="emergency-header">
+                    <div class="emergency-icon">🐍</div>
+                    <div class="emergency-title">
+                        <h2>Snake Bite Emergency</h2>
+                        <p>What to do in case of a snake bite</p>
+                    </div>
+                </div>
+                
+                <div class="emergency-body">
+                    <div class="emergency-steps">
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Move Away from the Snake</h3>
+                                <p>First, ensure the person and others are away from the snake to prevent additional bites.</p>
+                                <ul>
+                                    <li>Move the person beyond the snake's striking distance (generally about half the snake's length).</li>
+                                    <li>Do not try to capture or kill the snake - this could result in additional bites.</li>
+                                    <li>If possible, try to remember the snake's appearance for identification, but don't waste time looking for it.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Call Emergency Services Immediately</h3>
+                                <ol>
+                                    <li>Call 911 or local emergency services right away.</li>
+                                    <li>If possible, note the time of the bite to report to medical personnel.</li>
+                                    <li>If you're in a remote area, begin moving toward help while keeping the affected area immobilized.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Keep the Person Calm and Still</h3>
+                                <ol>
+                                    <li>Have the person lie down with the bite site below the level of the heart if possible.</li>
+                                    <li>Keep the person as still as possible to slow the spread of venom.</li>
+                                    <li>Remove any jewelry or tight clothing near the bite site before swelling begins.</li>
+                                </ol>
+                                <img src="images/emergency/snake-bite-position.jpg" alt="Position for Snake Bite" class="step-image">
+                            </div>
+                        </div>
+                        
+                        <div class="emergency-step">
+                            <div class="step-number"></div>
+                            <div class="step-content">
+                                <h3>Clean the Wound</h3>
+                                <ol>
+                                    <li>Gently wash the bite with soap and water if available.</li>
+                                    <li>Cover the bite with a clean, dry bandage.</li

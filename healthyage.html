@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Aging - Natural Remedies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Common styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4a7c59;
+            --secondary-color: #8cb369;
+            --accent-color: #f4e285;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .home-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .home-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Healthy Aging page specific styles */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/healthy-aging-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .intro-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto;
+            margin-bottom: 30px;
+        }
+        
+        .pillars-section {
+            margin-bottom: 60px;
+        }
+        
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .pillar-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .pillar-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .pillar-icon {
+            font-size: 3rem;
+            margin: 30px 0 15px;
+            color: var(--primary-color);
+        }
+        
+        .pillar-content {
+            padding: 0 25px 25px;
+        }
+        
+        .pillar-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .herbs-section {
+            margin-bottom: 60px;
+        }
+        
+        .herbs-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .herb-tab {
+            padding: 12px 25px;
+            background-color: #f0f0f0;
+            border-radius: 30px;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .herb-tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .herbs-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .herbs-content.active {
+            display: block;
+        }
+        
+        .herbs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .herb-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .herb-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .herb-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .herb-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .herb-card:hover .herb-img img {
+            transform: scale(1.1);
+        }
+        
+        .herb-content {
+            padding: 25px;
+        }
+        
+        .herb-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .herb-content h4 {
+            color: #666;
+            font-style: italic;
+            font-weight: normal;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .herb-benefits {
+            margin-bottom: 15px;
+        }
+        
+        .herb-usage {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .lifestyle-section {
+            margin-bottom: 60px;
+        }
+        
+        .lifestyle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .lifestyle-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .lifestyle-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .lifestyle-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .lifestyle-content {
+            padding: 25px;
+        }
+        
+        .lifestyle-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .lifestyle-tips {
+            margin-top: 15px;
+        }
+        
+        .lifestyle-tips h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .tips-list {
+            list-style-position: inside;
+        }
+        
+        .tips-list li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .age-specific-section {
+            margin-bottom: 60px;
+        }
+        
+        .age-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .age-tab {
+            padding: 12px 25px;
+            background-color: #f0f0f0;
+            border-radius: 30px;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .age-tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .age-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .age-content.active {
+            display: block;
+        }
+        
+        .age-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .age-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .age-recommendations {
+            margin-bottom: 25px;
+        }
+        
+        .age-recommendations h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .recommendations-list {
+            list-style-position: inside;
+        }
+        
+        .recommendations-list li {
+            margin-bottom: 10px;
+        }
+        
+        .success-stories-section {
+            margin-bottom: 60px;
+        }
+        
+        .stories-slider {
+            position: relative;
+            overflow: hidden;
+            margin-top: 40px;
+            padding-bottom: 50px;
+        }
+        
+        .stories-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .story-slide {
+            min-width: 100%;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+        
+        .story-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .story-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 3px solid var(--secondary-color);
+        }
+        
+        .story-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .story-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .story-age {
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .story-text {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .story-tips {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background-color: var(--primary-color);
+        }
+        
+        .resources-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .resource-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resource-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .resource-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .resource-card p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .resource-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .resource-btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        /* Footer styles */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .intro-section, .resources-section, .age-card {
+                padding: 25px;
+            }
+            
+            .herbs-tabs, .age-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .herb-tab, .age-tab {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Natural Remedies Logo">
+                <h1>Natural Remedies</h1>
+            </div>
+            
+            <button class="mobile-menu-btn">☰</button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="findremedies.html">Find Remedies</a></li>
+                <li><a href="emergencyhelp.html">Emergency Help</a></li>
+                <li><a href="herbalguide.html">Herbal Guide</a></li>
+                <li><a href="chat.php">Chat</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            
+            <a href="index.html" class="home-btn">Back to Home</a>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Healthy Aging</h1>
+            <p>Age-specific wellness tips using herbs, lifestyle adjustments, and traditional methods for vibrant longevity.</p>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <section class="intro-section">
+            <h2 class="section-title">Aging Naturally & Gracefully</h2>
+            <div class="intro-text">
+                <p>Healthy aging is about maintaining physical vitality, mental sharpness, and emotional well-being as we journey through life. Natural approaches to aging focus on supporting the body's innate wisdom and regenerative capabilities rather than merely addressing symptoms.</p>
+                <p>Traditional healing systems around the world offer time-tested wisdom for aging gracefully. By combining these ancient insights with modern understanding, we can create a holistic approach to longevity that honors the natural aging process while optimizing health at every stage of life.</p>
+            </div>
+        </section>
+        
+        <section class="pillars-section">
+            <h2 class="section-title">The Five Pillars of Healthy Aging</h2>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-icon">🌱</div>
+                    <div class="pillar-content">
+                        <h3>Nourishment</h3>
+                        <p>Proper nutrition becomes increasingly important as we age. Focus on nutrient-dense whole foods rich in antioxidants, healthy fats, and high-quality proteins.</p>
+                        <p>Anti-inflammatory foods like berries, leafy greens, fatty fish, and turmeric help combat age-related inflammation, while adequate hydration supports cellular function and detoxification.</p>
+                    </div>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">🏃‍♀️</div>
+                    <div class="pillar-content">
+                        <h3>Movement</h3>
+                        <p>Regular physical activity is essential for maintaining muscle mass, bone density, cardiovascular health, and cognitive function as we age.</p>
+                        <p>A balanced approach includes strength training, flexibility work, cardiovascular exercise, and balance practices. Gentle, consistent movement is more beneficial than sporadic intense exercise.</p>
+                    </div>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">🧠</div>
+                    <div class="pillar-content">
+                        <h3>Mental Stimulation</h3>
+                        <p>Keeping the mind active and engaged helps maintain cognitive function and may delay age-related cognitive decline.</p>
+                        <p>Learning new skills, solving puzzles, reading, social interaction, and creative pursuits all contribute to brain health. The brain, like muscles, follows the "use it or lose it" principle.</p>
+                    </div>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">😌</div>
+                    <div class="pillar-content">
+                        <h3>Stress Management</h3>
+                        <p>Chronic stress accelerates aging at the cellular level. Effective stress management is crucial for healthy aging.</p>
+                        <p>Practices like meditation, deep breathing, time in nature, adequate sleep, and meaningful social connections help mitigate the effects of stress on the body and mind.</p>
+                    </div>
+                </div>
+                
+                <div class="pillar-card">
+                    <div class="pillar-icon">🔄</div>
+                    <div class="pillar-content">
+                        <h3>Adaptability</h3>
+                        <p>The ability to adapt to life's changes with resilience and grace is a key factor in healthy aging.</p>
+                        <p>Cultivating a positive mindset, maintaining social connections, finding purpose, and practicing gratitude all contribute to emotional well-being and adaptability as we age.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="herbs-section">
+            <h2 class="section-title">Herbs for Longevity</h2>
+            <div class="herbs-tabs">
+                <div class="herb-tab active" data-tab="adaptogenic">Adaptogenic Herbs</div>
+                <div class="herb-tab" data-tab="antioxidant">Antioxidant Herbs</div>
+                <div class="herb-tab" data-tab="cognitive">Cognitive Support</div>
+                <div class="herb-tab" data-tab="vitality">Vitality & Energy</div>
+            </div>
+            
+            <div class="herbs-content active" id="adaptogenic">
+                <div class="herbs-grid">
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/ashwagandha.jpg" alt="Ashwagandha">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Ashwagandha</h3>
+                            <h4>Withania somnifera</h4>
+                            <p class="herb-benefits">This powerful adaptogen helps the body resist physical and mental stress. It supports healthy aging by balancing hormones, reducing inflammation, and supporting immune function.</p>
+                            <p class="herb-usage">Typically taken as a powder (1/4-1/2 tsp daily) mixed with warm milk or water, or as a capsule (300-500mg daily). Best taken consistently over time.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/holy-basil.jpg" alt="Holy Basil">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Holy Basil (Tulsi)</h3>
+                            <h4>Ocimum sanctum</h4>
+                            <p class="herb-benefits">Revered in Ayurvedic medicine, Holy Basil helps protect the body from stress and supports healthy aging by balancing blood sugar, reducing inflammation, and supporting cognitive function.</p>
+                            <p class="herb-usage">Most commonly consumed as a tea (1-2 cups daily). Also available as capsules (300-600mg daily) or tincture (20-30 drops, 2-3 times daily).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/reishi.jpg" alt="Reishi Mushroom">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Reishi Mushroom</h3>
+                            <h4>Ganoderma lucidum</h4>
+                            <p class="herb-benefits">Known as the "mushroom of immortality" in Traditional Chinese Medicine, Reishi supports healthy aging by modulating the immune system, reducing inflammation, and promoting cellular health.</p>
+                            <p class="herb-usage">Available as powders, capsules, tinctures, and teas. Typical dosage is 1-2g of dried mushroom or 1/2 tsp of extract powder daily.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="herbs-content" id="antioxidant">
+                <div class="herbs-grid">
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/turmeric.jpg" alt="Turmeric">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Turmeric</h3>
+                            <h4>Curcuma longa</h4>
+                            <p class="herb-benefits">The active compound in turmeric, curcumin, is a powerful antioxidant and anti-inflammatory that helps protect cells from oxidative damage and supports healthy aging.</p>
+                            <p class="herb-usage">Add to foods with black pepper and healthy fat to enhance absorption. For therapeutic effects, consider supplements (500-1000mg daily of curcumin with piperine).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/green-tea.jpg" alt="Green Tea">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Green Tea</h3>
+                            <h4>Camellia sinensis</h4>
+                            <p class="herb-benefits">Rich in polyphenols and catechins, green tea is a potent antioxidant that supports cellular health, metabolism, and cognitive function. Regular consumption is associated with longevity.</p>
+                            <p class="herb-usage">Drink 2-3 cups daily, steeped for 3-5 minutes at temperatures below boiling (175°F/80°C) to preserve beneficial compounds.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/amla.jpg" alt="Amla">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Amla (Indian Gooseberry)</h3>
+                            <h4>Phyllanthus emblica</h4>
+                            <p class="herb-benefits">One of the richest natural sources of vitamin C and antioxidants, Amla supports immune function, skin health, and cellular regeneration. It's a cornerstone of Ayurvedic rejuvenation formulas.</p>
+                            <p class="herb-usage">Take as powder (1/2-1 tsp daily mixed with honey or water), juice, or capsules (500-1000mg daily). Can also be used in hair and skin care.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="herbs-content" id="cognitive">
+                <div class="herbs-grid">
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/ginkgo.jpg" alt="Ginkgo Biloba">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Ginkgo Biloba</h3>
+                            <h4>Ginkgo biloba</h4>
+                            <p class="herb-benefits">One of the oldest living tree species, Ginkgo improves blood flow to the brain, acts as an antioxidant, and may help maintain cognitive function with age.</p>
+                            <p class="herb-usage">Standardized extract (120-240mg daily, divided into 2-3 doses). Results typically develop over 4-6 weeks of consistent use.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/bacopa.jpg" alt="Bacopa Monnieri">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Bacopa Monnieri</h3>
+                            <h4>Bacopa monnieri</h4>
+                            <p class="herb-benefits">Used in Ayurvedic medicine for centuries, Bacopa supports memory, learning, and cognitive function. It may help protect brain cells from damage and support healthy aging of the brain.</p>
+                            <p class="herb-usage">Standardized extract (300-450mg daily) with meals. Benefits typically develop gradually over 8-12 weeks of consistent use.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/lions-mane.jpg" alt="Lion's Mane Mushroom">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Lion's Mane Mushroom</h3>
+                            <h4>Hericium erinaceus</h4>
+                            <p class="herb-benefits">This unique mushroom contains compounds that may stimulate nerve growth factor (NGF) production, supporting brain health, cognitive function, and nervous system health.</p>
+                            <p class="herb-usage">Available as powders, capsules, and tinctures. Typical dosage is 500-1000mg of extract (30% polysaccharides) daily.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="herbs-content" id="vitality">
+                <div class="herbs-grid">
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/ginseng.jpg" alt="Asian Ginseng">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Asian Ginseng</h3>
+                            <h4>Panax ginseng</h4>
+                            <p class="herb-benefits">Known as the "king of herbs" in Traditional Chinese Medicine, Asian Ginseng supports energy, vitality, and overall resilience. It may help combat fatigue and support healthy aging.</p>
+                            <p class="herb-usage">Standardized extract (200-400mg daily) for 2-3 weeks, followed by a 1-2 week break. Best cycled rather than taken continuously.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/rhodiola.jpg" alt="Rhodiola Rosea">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Rhodiola Rosea</h3>
+                            <h4>Rhodiola rosea</h4>
+                            <p class="herb-benefits">This adaptogenic herb helps combat fatigue, enhance mental performance, and increase resilience to stress. It supports healthy aging by protecting cells from oxidative damage.</p>
+                            <p class="herb-usage">Standardized extract (200-400mg daily, containing 3% rosavins and 1% salidroside) in the morning or early afternoon.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-img">
+                            <img src="images/cordyceps.jpg" alt="Cordyceps Mushroom">
+                        </div>
+                        <div class="herb-content">
+                            <h3>Cordyceps Mushroom</h3>
+                            <h4>Cordyceps sinensis</h4>
+                            <p class="herb-benefits">Traditionally used to enhance vitality and stamina, Cordyceps supports energy production at the cellular level, enhances oxygen utilization, and supports kidney and lung function.</p>
+                            <p class="herb-usage">Available as powders, capsules, and tinctures. Typical dosage is 1-3g of dried mushroom or 400-800mg of extract daily.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="lifestyle-section">
+            <h2 class="section-title">Lifestyle Practices for Longevity</h2>
+            <div class="lifestyle-grid">
+                <div class="lifestyle-card">
+                    <div class="lifestyle-img">
+                        <img src="images/movement.jpg" alt="Movement Practices">
+                    </div>
+                    <div class="lifestyle-content">
+                        <h3>Movement Practices</h3>
+                        <p>Regular, appropriate physical activity is one of the most powerful tools for healthy aging. Traditional movement practices from around the world offer gentle yet effective approaches that can be adapted for all ages and abilities.</p>
+                        <div class="lifestyle-tips">
+                            <h4>Recommended Practices:</h4>
+                            <ul class="tips-list">
+                                <li><strong>Tai Chi:</strong> This "moving meditation" improves balance, flexibility, and mental focus while reducing stress.</li>
+                                <li><strong>Qigong:</strong> Gentle flowing movements combined with breath work to cultivate and balance vital energy.</li>
+                                <li><strong>Yoga:</strong> Adaptable for all ages and abilities, yoga improves flexibility, strength, and mind-body connection.</li>
+                                <li><strong>Walking:</strong> Simple yet powerful, regular walking improves cardiovascular health, mood, and cognitive function.</li>
+                                <li><strong>Water exercises:</strong> Low-impact movements in water that support joints while providing resistance for strength building.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lifestyle-card">
+                    <div class="lifestyle-img">
+                        <img src="images/sleep.jpg" alt="Sleep Optimization">
+                    </div>
+                    <div class="lifestyle-content">
+                        <h3>Sleep Optimization</h3>
+                        <p>Quality sleep is essential for cellular repair, cognitive function, and overall health. As we age, sleep patterns may change, making intentional sleep practices increasingly important.</p>
+                        <div class="lifestyle-tips">
+                            <h4>Sleep Enhancement Tips:</h4>
+                            <ul class="tips-list">
+                                <li><strong>Consistent schedule:</strong> Go to bed and wake up at the same time daily, even on weekends.</li>
+                                <li><strong>Evening ritual:</strong> Create a calming pre-sleep routine with activities like gentle stretching, reading, or meditation.</li>
+                                <li><strong>Sleep environment:</strong> Keep your bedroom cool, dark, and quiet. Consider blackout curtains and white noise if needed.</li>
+                                <li><strong>Herbal support:</strong> Calming herbs like lavender, chamomile, passionflower, and valerian can support restful sleep.</li>
+                                <li><strong>Digital sunset:</strong> Avoid screens 1-2 hours before bed, or use blue light blocking glasses if necessary.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lifestyle-card">
+                    <div class="lifestyle-img">
+                        <img src="images/social.jpg" alt="Social Connection">
+                    </div>
+                    <div class="lifestyle-content">
+                        <h3>Social Connection</h3>
+                        <p>Meaningful social connections are strongly linked to longevity and quality of life. Research consistently shows that people with strong social ties live longer and healthier lives than those who are isolated.</p>
+                        <div class="lifestyle-tips">
+                            <h4>Building Social Wellness:</h4>
+                            <ul class="tips-list">
+                                <li><strong>Intergenerational connections:</strong> Spend time with people of different ages to gain diverse perspectives.</li>
+                                <li><strong>Shared activities:</strong> Join clubs, classes, or volunteer opportunities aligned with your interests.</li>
+                                <li><strong>Regular contact:</strong> Schedule regular check-ins with friends and family, even if brief.</li>
+                                <li><strong>Give back:</strong> Volunteering and helping others creates meaningful connection and purpose.</li>
+                                <li><strong>Technology bridge:</strong> Use video calls and social media to maintain connections when in-person isn't possible.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="age-specific-section">
+            <h2 class="section-title">Age-Specific Wellness</h2>
+            <div class="age-tabs">
+                <div class="age-tab active" data-age="40s">40s</div>
+                <div class="age-tab" data-age="50s">50s</div>
+                <div class="age-tab" data-age="60s">60s</div>
+                <div class="age-tab" data-age="70plus">70+</div>
+            </div>
+            
+            <div class="age-content active" id="40s">
+                <div class="age-card">
+                    <h3>Wellness in Your 40s: Building the Foundation</h3>
+                    <div class="age-recommendations">
+                        <h4>Nutrition Focus:</h4>
+                        <ul class="recommendations-list">
+                            <li>Emphasize anti-inflammatory foods like fatty fish, berries, and leafy greens</li>
+                            <li>Support hormone balance with cruciferous vegetables, flaxseeds, and adequate protein</li>
+                            <li>Consider adding adaptogenic herbs like Ashwagandha and Holy Basil to manage stress</li>
+                            <li>Ensure adequate magnesium, vitamin D, and B vitamins for energy and stress management</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="age-recommendations">
+                        <h4>Movement Priorities:</h4>
+                        <ul class="recommendations-list">
+                            <li>Focus on building and maintaining muscle mass with regular strength training</li>
+                            <li>Incorporate high-intensity interval training (HIIT) for metabolic health</li>
+                            <li>Practice mobility work to maintain range of motion and prevent injuries</li>
+                            <li>Begin mind-body practices like yoga or tai chi for stress management</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="age-recommendations">
+                        <h4>Lifestyle Adjustments:</h4>
+                        <ul class="recommendations-list">
+                            <li>Prioritize sleep quality and establish consistent sleep patterns</li>
+                            <li>Develop stress management practices like meditation or breathwork</li>
+                            <li>Begin regular health screenings appropriate for your age and risk factors</li>
+                            <li>Consider digital detoxes and technology boundaries for mental well-being</li>
+                            <li>Nurture meaningful relationships and social connections</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="age-content" id="50s">
+                <div class="age-card">
+                    <h3>Wellness in Your 50s: Embracing Change</h3>
+                    <div class="age-recommendations">
+                        <h4>Nutrition Focus:</h4>
+                        <ul class="recommendations-list">
+                            <li>Adjust caloric intake to match changing metabolism while maintaining nutrient density</li>
+                            <li>Support bone health with calcium-rich foods, vitamin D, vitamin K2, and weight-bearing exercise</li>
+                            <li>Increase antioxidant intake through colorful fruits and vegetables to combat oxidative stress</li>
+                            <li>Consider herbs like Black Cohosh, Maca, or Dong Quai for hormonal balance during menopause</li>
+                            <li>Ensure adequate protein intake (1-1.2g per kg of body weight) to preserve muscle mass</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="age-recommendations">
+                        <h4>Movement Priorities:</h4>
+                        <ul class="recommendations-list">
+                            <li>Maintain strength training with modifications as needed for joint health</li>
+                            <li>Focus on balance exercises to prevent falls and maintain coordination</li>
+                            <li>Include regular weight-bearing activities for bone density</li>
+                            <li>Prioritize flexibility and mobility work to maintain range of motion</li>
+                            <li>Consider lower-impact cardio options like swimming, cycling, or brisk walking</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="age-recommendations">
+                        <h4>Lifestyle Adjustments:</h4>
+                        <ul class="recommendations-list">
+                            <li>Prioritize stress management to support hormonal transitions</li>
+                            <li>Adjust sleep environment and habits to accommodate changing sleep patterns</li>
+                            <li>Stay socially engaged and intellectually stimulated</li>
+                            <li>Consider cognitive support herbs like Ginkgo Biloba and Bacopa Monnieri</li>
+                            <li>Stay current with recommended health screenings and preventive care</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="age-content" id="60s">
+                <div class="age-card">
+                    <h3>Wellness in Your 60s: Vibrant Maturity</h3>
+                    <div class="age-recommendations">
+                        <h4>Nutrition Focus:</h4>
+                        <ul class="recommendations-list">
+                            <li>Emphasize nutrient-dense foods to get maximum nutrition with fewer calories</li>
+                            <li>Support digestive health with fiber-rich foods, fermented foods, and digestive herbs</li>
+                            <li>Consider anti-inflammatory herbs like Turmeric, Ginger, and Boswellia for joint health</li>
+                            <li>Ensure adequate hydration, as thirst sensation may diminish with age</li>
+                            <li>Focus on high-quality proteins that are easy to digest and prepare</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="age-recommendations">
+                        <h4>Movement Priorities:</h4>
+                        <ul class="recommendations-list">
+                            <li>Maintain strength training with appropriate modifications for safety</li>
+                            <li>Prioritize balance and stability exercises to prevent falls</li>
+                            <li>Practice gentle, joint-friendly movement like swimming, walking, or tai chi</li>
+                            <li>Include daily mobility work to maintain independence in daily activities</li>
+                            <li>Consider group exercise classes for social connection and motivation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="age-recommendations">
+                        <h4>Lifestyle Adjustments:</h4>
+                        <ul class="recommendations-list">
+                            <li>Engage in regular cognitive challenges like learning new skills or languages</li>
+                            <li>Maintain and build social connections to prevent isolation</li>
+                            <li>Consider adaptogens like Reishi, Cordyceps, and Eleuthero for energy and resilience</li>
+                            <li>Create routines that support memory and cognitive function</li>
+                            <li>Explore purpose and meaning through volunteering, mentoring, or creative pursuits</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="age-content" id="70plus">
+                <div class="age-card">
+                    <h3>Wellness at 70+: Wisdom and Vitality</h3>
+                    <div class="age-recommendations">
+                        <h4>Nutrition Focus:</h4>
+                        <ul class="recommendations-list">
+                            <li>Prioritize protein intake to prevent sarcopenia (age-related muscle loss)</li>
+                            <li>Choose nutrient-dense, easy-to-prepare foods that support independence</li>
+                            <li>Consider herbs that support circulation like Ginkgo, Hawthorn, and Garlic</li>
+                            <li>Ensure adequate vitamin B12, which becomes harder to absorb with age</li>
+                            <li>Use herbs and spices liberally to enhance flavor perception, which may diminish</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="age-recommendations">
+                        <h4>Movement Priorities:</h4>
+                        <ul class="recommendations-list">
+                            <li>Focus on functional movements that support daily activities and independence</li>
+                            <li>Practice seated exercises if standing becomes challenging</li>
+                            <li>Prioritize balance work and fall prevention strategies</li>
+                            <li>Gentle walking, water exercises, or chair yoga for cardiovascular health</li>
+                            <li>Include hand and grip strengthening exercises for maintaining dexterity</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="age-recommendations">
+                        <h4>Lifestyle Adjustments:</h4>
+                        <ul class="recommendations-list">
+                            <li>Maintain social connections and regular interaction with others</li>
+                            <li>Engage in purposeful activities that provide meaning and fulfillment</li>
+                            <li>Practice gratitude and positive reflection on life experiences</li>
+                            <li>Consider cognitive support herbs like Lion's Mane mushroom and Bacopa</li>
+                            <li>Create environments that support safety, accessibility, and independence</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="success-stories-section">
+            <h2 class="section-title">Longevity Success Stories</h2>
+            <div class="stories-slider">
+                <div class="stories-track">
+                    <div class="story-slide">
+                        <div class="story-card">
+                            <div class="story-img">
+                                <img src="images/elder-1.jpg" alt="Margaret, 82">
+                            </div>
+                            <div class="story-content">
+                                <h3>Margaret</h3>
+                                <p class="story-age">82 years young</p>
+                                <p class="story-text">"I've been practicing yoga for over 40 years, and I credit it with my flexibility and balance. I also take a daily walk, eat plenty of vegetables and fruits, and have a cup of turmeric tea every morning. I still garden, travel, and play with my great-grandchildren. My advice is to keep moving, stay curious, and never stop learning new things."</p>
+                                <p class="story-tips">Margaret's top herbs: Turmeric, Holy Basil, and Ginger</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="story-slide">
+                        <div class="story-card">
+                            <div class="story-img">
+                                <img src="images/elder-2.jpg" alt="Robert, 78">
+                            </div>
+                            <div class="story-content">
+                                <h3>Robert</h3>
+                                <p class="story-age">78 years young</p>
+                                <p class="story-text">"After retiring at 65, I took up tai chi and started learning about traditional herbs. I've found that regular movement, social connection, and mental challenges keep me feeling vibrant. I take Reishi mushroom daily and credit it with my robust immune health. I haven't had a cold in years! My philosophy is to embrace each day with gratitude and purpose."</p>
+                                <p class="story-tips">Robert's top herbs: Reishi Mushroom, Ginkgo Biloba, and Ashwagandha</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="story-slide">
+                        <div class="story-card">
+                            <div class="story-img">
+                                <img src="images/elder-3.jpg" alt="Elena, 75">
+                            </div>
+                            <div class="story-content">
+                                <h3>Elena</h3>
+                                <p class="story-age">75 years young</p>
+                                <p class="story-text">"I've always believed in the power of community and purpose. I volunteer three days a week, swim regularly, and maintain a Mediterranean diet rich in olive oil, fish, and vegetables. I also make a point to learn something new each year - last year it was watercolor painting, this year it's playing the ukulele. Staying engaged and connected is my secret to aging well."</p>
+                                <p class="story-tips">Elena's top herbs: Rosemary, Olive Leaf, and Lemon Balm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="resources-section">
+            <h2 class="section-title">Healthy Aging Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📚</div>
+                    <h3>Recommended Books</h3>
+                    <p>Explore our curated collection of books on longevity, traditional healing systems, and age-specific wellness practices.</p>
+                    <a href="#" class="resource-btn">View Books</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🎥</div>
+                    <h3>Video Library</h3>
+                    <p>Access gentle movement practices, guided meditations, and educational videos on healthy aging.</p>
+                    <a href="#" class="resource-btn">Watch Videos</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">🌿</div>
+                    <h3>Herbal Formulations</h3>
+                    <p>Learn how to prepare age-supportive herbal teas, tinctures, and other preparations for vitality and wellness.</p>
+                    <a href="#" class="resource-btn">Explore Recipes</a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">👥</div>
+                    <h3>Community Programs</h3>
+                    <p>Find local and online groups focused on healthy aging, movement classes, and social connection.</p>
+                    <a href="#" class="resource-btn">Find Programs</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Natural Remedies</h3>
+                <p>Your trusted source for holistic wellness and natural healing solutions.</p>
+                <div class="social-icons">
+                    <a href="#"><span>Facebook</span></a>
+                    <a href="#"><span>Instagram</span></a>
+                    <a href="#"><span>Twitter</span></a>
+                    <a href="#"><span>Pinterest</span></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="findremedies.html">Find Remedies</a>
+                <a href="emergencyhelp.html">Emergency Help</a>
+                <a href="herbalguide.html">Herbal Guide</a>
+                <a href="chat.php">Chat</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="diet.html">Diet & Nutrition</a>
+                <a href="fitness.html">Fitness & Movement</a>
+                <a href="holistic.html">Holistic Practices</a>
+                <a href="healthyage.html">Healthy Aging</a>
+                <a href="mental.html">Mental Wellness</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@naturalremedies.com</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Address: 123 Herbal Way, Wellness City</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Natural Remedies & Holistic Wellness. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Herbs tabs functionality
+        const herbTabs = document.querySelectorAll('.herb-tab');
+        const herbsContents = document.querySelectorAll('.herbs-content');
+        
+        herbTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and contents
+                herbTabs.forEach(t => t.classList.remove('active'));
+                herbsContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // Age tabs functionality
+        const ageTabs = document.querySelectorAll('.age-tab');
+        const ageContents = document.querySelectorAll('.age-content');
+        
+        ageTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.getAttribute('data-age');
+                
+                // Remove active class from all tabs and contents
+                ageTabs.forEach(t => t.classList.remove('active'));
+                ageContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // Success stories slider functionality
+        const storiesTrack = document.querySelector('.stories-track');
+        const storySlides = document.querySelectorAll('.story-slide');
+        const storyDots = document.querySelectorAll('.stories-slider .slider-dot');
+        
+        let storyIndex = 0;
+        const slideWidth = 100; // 100%
+        
+        // Initialize slider
+        function initStorySlider() {
+            storiesTrack.style.transform = `translateX(-${storyIndex * slideWidth}%)`;
+            updateStoryDots();
+        }
+        
+        // Update active dot
+        function updateStoryDots() {
+            storyDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === storyIndex);
+            });
+        }
+        
+        // Event listeners
+        storyDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                storyIndex = index;
+                initStorySlider();
+            });
+        });
+        
+        // Auto slide
+        let storyInterval = setInterval(() => {
+            storyIndex = (storyIndex + 1) % storySlides.length;
+            initStorySlider();
+        }, 6000);
+        
+        // Initialize slider
+        initStorySlider();
+    </script>
+</body>
+</html>

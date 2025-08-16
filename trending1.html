@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immune Boosting Herbs - Natural Remedies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Common styles from header.php */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4a7c59;
+            --secondary-color: #8cb369;
+            --accent-color: #f4e285;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .home-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .home-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Trending page specific styles */
+        .trending-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/immune-herbs-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .trending-hero-content {
+            max-width: 800px;
+        }
+        
+        .trending-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .trending-hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .article-meta img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        
+        .article-meta .author {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .article-meta .date {
+            margin-left: 20px;
+        }
+        
+        .article-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .main-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .main-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .main-content h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .main-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .herb-cards {
+            margin: 40px 0;
+        }
+        
+        .herb-card {
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .herb-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .herb-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .herb-card-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 20px;
+        }
+        
+        .herb-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .herb-card-title h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .herb-card-title .scientific-name {
+            font-style: italic;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .herb-card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .herb-card.active .herb-card-content {
+            max-height: 500px;
+        }
+        
+        .herb-card-content p {
+            margin-bottom: 15px;
+        }
+        
+        .herb-card-content ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .herb-card-content li {
+            margin-bottom: 8px;
+        }
+        
+        .herb-card-toggle {
+            text-align: center;
+            color: var(--primary-color);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .herb-card-toggle:hover {
+            color: var(--secondary-color);
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .sidebar-widget {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar-widget h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .sidebar-widget h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .related-posts a {
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .related-posts a:last-child {
+            border-bottom: none;
+        }
+        
+        .related-posts a:hover {
+            color: var(--primary-color);
+        }
+        
+        .fact-box {
+            background-color: #f0f7f4;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .fact-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .quote-box {
+            background-color: #f9f5e3;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .quote-box::before {
+            content: '"';
+            font-size: 5rem;
+            color: rgba(0, 0, 0, 0.1);
+            position: absolute;
+            top: -20px;
+            left: 10px;
+        }
+        
+        .quote-box p {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-box .author {
+            font-style: normal;
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-top: 15px;
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .tag {
+            background-color: #f0f0f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .tag:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .newsletter-widget {
+            background-color: #f0f7f4;
+        }
+        
+        .newsletter-widget p {
+            margin-bottom: 15px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .newsletter-input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .share-widget {
+            text-align: center;
+        }
+        
+        .share-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .share-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .share-icon:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .cta-section {
+            background-color: #f0f7f4;
+            padding: 60px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .cta-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            margin-bottom: 30px;
+        }
+        
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .cta-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .article-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .trending-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .main-content {
+                padding: 25px;
+            }
+            
+            .herb-card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .herb-card-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Natural Remedies Logo">
+                <h1>Natural Remedies</h1>
+            </div>
+            
+            <button class="mobile-menu-btn">☰</button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="findremedies.html">Find Remedies</a></li>
+                <li><a href="emergencyhelp.html">Emergency Help</a></li>
+                <li><a href="herbalguide.html">Herbal Guide</a></li>
+                <li><a href="chat.php">Chat</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            
+            <a href="index.html" class="home-btn">Back to Home</a>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="trending-hero">
+        <div class="trending-hero-content">
+            <h1>Top 5 Immune Boosting Herbs</h1>
+            <p>Discover nature's most powerful herbs to strengthen your immune system and protect your body against seasonal illnesses and everyday pathogens.</p>
+        </div>
+    </section>
+    
+    <!-- Article Content -->
+    <div class="container">
+        <div class="article-meta">
+            <img src="images/author.jpg" alt="Dr. Sarah Williams">
+            <div>
+                <span class="author">Dr. Sarah Williams</span>
+                <span class="date">Published: June 15, 2023</span>
+            </div>
+        </div>
+        
+        <div class="article-content">
+            <div class="main-content">
+                <h2>Why Immune Health Matters</h2>
+                <p>Your immune system is your body's natural defense against illness and infection. It's a complex network of cells, tissues, and organs that work together to protect you from harmful pathogens. In today's world, maintaining a strong immune system is more important than ever.</p>
+                
+                <p>While there are many ways to support immune health—including regular exercise, adequate sleep, and stress management—incorporating immune-boosting herbs into your daily routine can provide an extra layer of protection. These herbs have been used for centuries in traditional medicine systems around the world, and modern research is now confirming their beneficial properties.</p>
+                
+                <div class="fact-box">
+                    <h4>Did You Know?</h4>
+                    <p>The use of herbs for immune support dates back thousands of years across various cultures. Ancient Egyptian medical papyri from 1550 BCE mention herbs like garlic for health and vitality, while Traditional Chinese Medicine has used astragalus and reishi mushrooms for immune support since at least 200 BCE.</p>
+                </div>
+                
+                <p>Let's explore the top five herbs that have been scientifically proven to support and enhance immune function. These natural remedies can be incorporated into your daily routine through teas, tinctures, capsules, or even culinary uses.</p>
+                
+                <div class="herb-cards">
+                    <div class="herb-card">
+                        <div class="herb-card-header">
+                            <div class="herb-card-img">
+                                <img src="images/echinacea.jpg" alt="Echinacea">
+                            </div>
+                            <div class="herb-card-title">
+                                <h3>Echinacea</h3>
+                                <div class="scientific-name">Echinacea purpurea</div>
+                            </div>
+                        </div>
+                        <div class="herb-card-content">
+                            <p>Echinacea is perhaps the most well-known immune-boosting herb. Native to North America, it was widely used by Native American tribes for various medicinal purposes, including treating infections and wounds.</p>
+                            
+                            <p><strong>Key Benefits:</strong></p>
+                            <ul>
+                                <li>Stimulates the production of white blood cells, which fight infection</li>
+                                <li>Contains compounds that have direct antiviral and antibacterial effects</li>
+                                <li>May reduce the duration and severity of cold symptoms</li>
+                                <li>Supports the body's natural immune response</li>
+                            </ul>
+                            
+                            <p><strong>How to Use:</strong> Echinacea can be consumed as a tea, tincture, or in capsule form. For tea, steep 1-2 teaspoons of dried herb in hot water for 10-15 minutes. As a preventative measure, take for 2-3 weeks, followed by a one-week break.</p>
+                        </div>
+                        <div class="herb-card-toggle">Read More ▼</div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-card-header">
+                            <div class="herb-card-img">
+                                <img src="images/elderberry.jpg" alt="Elderberry">
+                            </div>
+                            <div class="herb-card-title">
+                                <h3>Elderberry</h3>
+                                <div class="scientific-name">Sambucus nigra</div>
+                            </div>
+                        </div>
+                        <div class="herb-card-content">
+                            <p>Elderberry has been used in folk medicine for centuries. The dark purple berries are rich in antioxidants and have powerful immune-modulating effects.</p>
+                            
+                            <p><strong>Key Benefits:</strong></p>
+                            <ul>
+                                <li>Rich in anthocyanins, which have antioxidant and anti-inflammatory properties</li>
+                                <li>May inhibit the replication of certain viruses, including influenza</li>
+                                <li>Can reduce the duration and severity of cold and flu symptoms</li>
+                                <li>Supports respiratory health</li>
+                            </ul>
+                            
+                            <p><strong>How to Use:</strong> Elderberry is commonly consumed as a syrup, tincture, or in gummies. You can make elderberry syrup at home by simmering 1 cup of dried elderberries in 3 cups of water for 30-45 minutes, then straining and adding honey to taste. Take 1 tablespoon daily for prevention or 1 tablespoon every 2-3 hours when fighting an illness.</p>
+                        </div>
+                        <div class="herb-card-toggle">Read More ▼</div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-card-header">
+                            <div class="herb-card-img">
+                                <img src="images/astragalus.jpg" alt="Astragalus">
+                            </div>
+                            <div class="herb-card-title">
+                                <h3>Astragalus</h3>
+                                <div class="scientific-name">Astragalus membranaceus</div>
+                            </div>
+                        </div>
+                        <div class="herb-card-content">
+                            <p>Astragalus is a fundamental herb in Traditional Chinese Medicine, where it's known as Huang Qi. It's been used for thousands of years to strengthen the body's resistance to disease.</p>
+                            
+                            <p><strong>Key Benefits:</strong></p>
+                            <ul>
+                                <li>Contains polysaccharides that enhance immune function</li>
+                                <li>Supports the production and activity of white blood cells</li>
+                                <li>Has adaptogenic properties that help the body resist stress</li>
+                                <li>May enhance the effectiveness of other immune-supporting herbs</li>
+                            </ul>
+                            
+                            <p><strong>How to Use:</strong> Astragalus is traditionally used in soups and broths. Add 2-3 slices of dried astragalus root to your favorite soup recipe and simmer for at least 30 minutes. It can also be taken as a tincture or in capsule form. Astragalus is best used as a long-term preventative rather than during acute illness.</p>
+                        </div>
+                        <div class="herb-card-toggle">Read More ▼</div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-card-header">
+                            <div class="herb-card-img">
+                                <img src="images/garlic.jpg" alt="Garlic">
+                            </div>
+                            <div class="herb-card-title">
+                                <h3>Garlic</h3>
+                                <div class="scientific-name">Allium sativum</div>
+                            </div>
+                        </div>
+                        <div class="herb-card-content">
+                            <p>Garlic has been valued for its medicinal properties for thousands of years. It was used by ancient civilizations including the Egyptians, Greeks, Romans, and Chinese for its health-promoting effects.</p>
+                            
+                            <p><strong>Key Benefits:</strong></p>
+                            <ul>
+                                <li>Contains allicin, a compound with antimicrobial and antiviral properties</li>
+                                <li>Supports cardiovascular health, which is linked to immune function</li>
+                                <li>Has antioxidant effects that protect cells from damage</li>
+                                <li>May reduce the severity and duration of cold symptoms</li>
+                            </ul>
+                            
+                            <p><strong>How to Use:</strong> For maximum benefit, consume raw garlic. Crush or chop 1-2 cloves and let sit for 10 minutes before eating (this allows the beneficial allicin to form). Add to salad dressings, hummus, or take with honey if the taste is too strong. If you prefer, aged garlic extract supplements are also effective and don't cause breath odor.</p>
+                        </div>
+                        <div class="herb-card-toggle">Read More ▼</div>
+                    </div>
+                    
+                    <div class="herb-card">
+                        <div class="herb-card-header">
+                            <div class="herb-card-img">
+                                <img src="images/reishi.jpg" alt="Reishi Mushroom">
+                            </div>
+                            <div class="herb-card-title">
+                                <h3>Reishi Mushroom</h3>
+                                <div class="scientific-name">Ganoderma lucidum</div>
+                            </div>
+                        </div>
+                        <div class="herb-card-content">
+                            <p>Reishi mushroom, known as the "mushroom of immortality" in Traditional Chinese Medicine, has been used for over 2,000 years to promote health and longevity.</p>
+                            
+                            <p><strong>Key Benefits:</strong></p>
+                            <ul>
+                                <li>Contains beta-glucans that enhance immune cell function</li>
+                                <li>Has adaptogenic properties that help the body adapt to stress</li>
+                                <li>Supports the body's natural defense mechanisms</li>
+                                <li>May help regulate and balance the immune system</li>
+                            </ul>
+                            
+                            <p><strong>How to Use:</strong> Reishi is quite bitter and woody, so it's typically consumed as a powder, capsule, or tincture rather than eaten whole. You can also simmer dried reishi slices in water for 1-2 hours to make a medicinal tea or broth. Add other herbs or honey to improve the flavor. Reishi is best used consistently over time for preventative immune support.</p>
+                        </div>
+                        <div class="herb-card-toggle">Read More ▼</div>
+                    </div>
+                </div>
+                
+                <div class="quote-box">
+                    <p>"Let food be thy medicine and medicine be thy food."</p>
+                    <div class="author">- Hippocrates</div>
+                </div>
+                
+                <h2>How to Incorporate These Herbs Into Your Daily Routine</h2>
+                <p>Adding immune-boosting herbs to your daily routine doesn't have to be complicated. Here are some simple ways to incorporate them:</p>
+                
+                <ul>
+                    <li><strong>Morning Immune Tea:</strong> Start your day with a cup of tea made from echinacea, elderberry, or astragalus.</li>
+                    <li><strong>Immune-Boosting Honey:</strong> Infuse raw honey with garlic or herbs for a medicinal spread.</li>
+                    <li><strong>Herbal Soups and Broths:</strong> Add astragalus and reishi to soups and bone broths.</li>
+                    <li><strong>Elderberry Syrup:</strong> Take a spoonful daily as a preventative measure.</li>
+                    <li><strong>Garlic in Cooking:</strong> Add raw garlic to salad dressings, dips, and other dishes.</li>
+                    <li><strong>Herbal Supplements:</strong> Take capsules or tinctures when you need convenience.</li>
+                </ul>
+                
+                <div class="fact-box">
+                    <h4>Seasonal Tip</h4>
+                    <p>During cold and flu season, increase your intake of these immune-boosting herbs. Consider taking a combination of elderberry syrup, echinacea tincture, and garlic daily for enhanced protection.</p>
+                </div>
+                
+                <h2>Precautions and Considerations</h2>
+                <p>While these herbs are generally safe for most people, it's important to keep a few things in mind:</p>
+                
+                <ul>
+                    <li>If you're pregnant, breastfeeding, or have an autoimmune condition, consult with a healthcare provider before using these herbs.</li>
+                    <li>Some herbs may interact with medications. If you're taking prescription drugs, check with your doctor or pharmacist.</li>
+                    <li>Quality matters. Choose organic herbs when possible and purchase from reputable sources.</li>
+                    <li>These herbs are meant to support, not replace, other healthy immune practices like proper nutrition, adequate sleep, regular exercise, and stress management.</li>
+                </ul>
+                
+                <p>Remember that consistency is key when it comes to herbal medicine. Rather than waiting until you're already sick, incorporate these herbs into your routine regularly for the best immune-supporting effects.</p>
+                
+                <p>By harnessing the power of these natural remedies, you can give your immune system the support it needs to keep you healthy throughout the year.</p>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-widget">
+                    <h3>Related Articles</h3>
+                    <div class="related-posts">
+                        <a href="trending2.html">Natural Sleep Remedies for Better Rest</a>
+                        <a href="trending3.html">Stress Relief Techniques from Around the World</a>
+                        <a href="#">Adaptogenic Herbs for Modern Living</a>
+                        <a href="#">Seasonal Eating for Immune Support</a>
+                        <a href="#">Herbal Teas for Everyday Wellness</a>
+                    </div>
+                </div>
+                
+                <div class="sidebar-widget">
+                    <h3>Popular Tags</h3>
+                    <div class="tags">
+                        <span class="tag">Immune Health</span>
+                        <span class="tag">Herbal Medicine</span>
+                        <span class="tag">Natural Remedies</span>
+                        <span class="tag">Echinacea</span>
+                        <span class="tag">Elderberry</span>
+                        <span class="tag">Garlic</span>
+                        <span class="tag">Wellness</span>
+                    </div>
+                </div>
+                
+                <div class="sidebar-widget newsletter-widget">
+                    <h3>Get Wellness Updates</h3>
+                    <p>Subscribe to our newsletter for the latest natural remedies and wellness tips.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+                
+                <div class="sidebar-widget">
+                    <h3>Share This Article</h3>
+                    <div class="share-icons">
+                        <a href="#" class="share-icon">F</a>
+                        <a href="#" class="share-icon">T</a>
+                        <a href="#" class="share-icon">P</a>
+                        <a href="#" class="share-icon">E</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>Ready to Boost Your Immune System?</h2>
+            <p>Explore our complete herbal guide for more in-depth information on natural remedies and holistic wellness practices.</p>
+            <a href="herbalguide.html" class="cta-btn">Explore Herbal Guide</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Natural Remedies</h3>
+                <p>Your trusted source for holistic wellness and natural healing solutions.</p>
+                <div class="social-icons">
+                    <a href="#"><span>Facebook</span></a>
+                    <a href="#"><span>Instagram</span></a>
+                    <a href="#"><span>Twitter</span></a>
+                    <a href="#"><span>Pinterest</span></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="findremedies.html">Find Remedies</a>
+                <a href="emergencyhelp.html">Emergency Help</a>
+                <a href="herbalguide.html">Herbal Guide</a>
+                <a href="chat.php">Chat</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="diet.html">Diet & Nutrition</a>
+                <a href="fitness.html">Fitness & Movement</a>
+                <a href="holistic.html">Holistic Practices</a>
+                <a href="healthyage.html">Healthy Aging</a>
+                <a href="mental.html">Mental Wellness</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@naturalremedies.com</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Address: 123 Herbal Way, Wellness City</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Natural Remedies & Holistic Wellness. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Herb card toggle
+        const herbCards = document.querySelectorAll('.herb-card');
+        
+        herbCards.forEach(card => {
+            const toggle = card.querySelector('.herb-card-toggle');
+            
+            toggle.addEventListener('click', () => {
+                card.classList.toggle('active');
+                
+                if (card.classList.contains('active')) {
+                    toggle.textContent = 'Read Less ▲';
+                } else {
+                    toggle.textContent = 'Read More ▼';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

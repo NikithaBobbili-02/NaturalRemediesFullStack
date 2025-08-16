@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Remedies & Holistic Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Common styles from header.php */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4a7c59;
+            --secondary-color: #8cb369;
+            --accent-color: #f4e285;
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Index page specific styles */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInUp 1.4s ease;
+        }
+        
+        .hero-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .hero-btn.secondary {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+        
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-btn.secondary:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        /* Categories section */
+        .categories {
+            padding: 80px 0;
+        }
+        
+        .categories-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+        
+        .category-content {
+            padding: 20px;
+        }
+        
+        .category-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .category-content p {
+            color: var(--text-color);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .category-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .category-btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        /* Trending section */
+        .trending {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .trending-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .trending-slider {
+            position: relative;
+            overflow: hidden;
+            margin-top: 50px;
+            padding-bottom: 50px;
+        }
+        
+        .trending-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .trending-slide {
+            min-width: 100%;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+        
+        .trending-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .trending-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .trending-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .trending-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .trending-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .trending-content p {
+            color: var(--text-color);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .trending-btn {
+            align-self: flex-start;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .trending-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background-color: var(--primary-color);
+        }
+        
+        .slider-arrows {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .arrow {
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .arrow:hover {
+            background-color: white;
+        }
+        
+        .prev {
+            margin-left: 10px;
+        }
+        
+        .next {
+            margin-right: 10px;
+        }
+        
+        /* Features section */
+        .features {
+            padding: 80px 0;
+            background-color: #f5f9f7;
+        }
+        
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .feature-icon img {
+            width: 35px;
+            height: 35px;
+        }
+        
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+        
+        /* Testimonials section */
+        .testimonials {
+            padding: 80px 0;
+        }
+        
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .testimonials-slider {
+            position: relative;
+            overflow: hidden;
+            margin-top: 50px;
+            padding-bottom: 50px;
+        }
+        
+        .testimonials-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 3px solid var(--secondary-color);
+        }
+        
+        .testimonial-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+        
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .testimonial-role {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        /* Newsletter section */
+        .newsletter {
+            padding: 80px 0;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .newsletter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: #f0d56e;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Footer styles */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Lunar widget */
+        .lunar-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            z-index: 100;
+            width: 250px;
+            transition: transform 0.3s ease;
+            transform: translateX(calc(100% + 20px));
+        }
+        
+        .lunar-widget.active {
+            transform: translateX(0);
+        }
+        
+        .lunar-toggle {
+            position: absolute;
+            left: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lunar-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .lunar-icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+        }
+        
+        .lunar-title {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .lunar-phase {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .lunar-remedy {
+            font-size: 0.85rem;
+            background-color: #f5f9f7;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .lunar-remedy-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        /* Emergency widget */
+        .emergency-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+        
+        .emergency-btn {
+            background-color: #e74c3c;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .emergency-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .emergency-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .emergency-popup.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .emergency-content {
+            background-color: white;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .close-popup {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .emergency-title {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .emergency-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .emergency-option {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .emergency-option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .emergency-option img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 10px;
+        }
+        
+        /* Sound healing player */
+        .sound-player {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            z-index: 100;
+        }
+        
+        .sound-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-right: 10px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .sound-title {
+            margin: 0 10px;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+        
+        .sound-volume {
+            width: 80px;
+            margin-left: 10px;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-btn {
+                border-radius: 30px;
+                padding: 15px;
+            }
+            
+            .emergency-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .sound-player {
+                padding: 8px 15px;
+            }
+            
+            .sound-title {
+                display: none;
+            }
+            
+            .sound-volume {
+                width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Natural Remedies Logo">
+                <h1>Natural Remedies</h1>
+            </div>
+            
+            <button class="mobile-menu-btn">☰</button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="findremedies.html">Find Remedies</a></li>
+                <li><a href="emergencyhelp.html">Emergency Help</a></li>
+                <li><a href="herbalguide.html">Herbal Guide</a></li>
+                <li><a href="chat.php">Chat</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Natural Healing for Modern Living</h1>
+            <p>Discover the power of nature's remedies for holistic wellness and balanced living. Ancient wisdom meets modern science.</p>
+            <div class="hero-btns">
+                <a href="findremedies.html" class="hero-btn">Find Remedies</a>
+                <a href="herbalguide.html" class="hero-btn secondary">Explore Herbal Guide</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="categories-container">
+            <h2 class="section-title">Wellness Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="images/diet.jpg" alt="Diet & Nutrition">
+                    </div>
+                    <div class="category-content">
+                        <h3>Diet & Nutrition</h3>
+                        <p>Discover natural diet plans, seasonal foods, and herbs for immunity and organ health.</p>
+                        <a href="diet.html" class="category-btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="images/fitness.jpg" alt="Fitness & Movement">
+                    </div>
+                    <div class="category-content">
+                        <h3>Fitness & Movement</h3>
+                        <p>Explore natural movement practices, herbal pre/post workout tips, and recovery techniques.</p>
+                        <a href="fitness.html" class="category-btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="images/holistic.jpg" alt="Holistic Practices">
+                    </div>
+                    <div class="category-content">
+                        <h3>Holistic Practices</h3>
+                        <p>Learn about Ayurvedic rituals, Traditional Chinese Medicine, and sound healing techniques.</p>
+                        <a href="holistic.html" class="category-btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="images/aging.jpg" alt="Healthy Aging">
+                    </div>
+                    <div class="category-content">
+                        <h3>Healthy Aging</h3>
+                        <p>Age-specific wellness tips using herbs, lifestyle adjustments, and cultural methods.</p>
+                        <a href="healthyage.html" class="category-btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="images/mental.jpg" alt="Mental Wellness">
+                    </div>
+                    <div class="category-content">
+                        <h3>Mental Wellness</h3>
+                        <p>Mindfulness routines, nature-based mental healing, and mood-enhancing herbs.</p>
+                        <a href="mental.html" class="category-btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="images/emergency.jpg" alt="Emergency Help">
+                    </div>
+                    <div class="category-content">
+                        <h3>Emergency Help</h3>
+                        <p>Step-by-step emergency guidance for common situations with natural remedies.</p>
+                        <a href="emergencyhelp.html" class="category-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trending Section -->
+    <section class="trending">
+        <div class="trending-container">
+            <h2 class="section-title">Trending Remedies</h2>
+            <div class="trending-slider">
+                <div class="trending-track">
+                    <div class="trending-slide">
+                        <div class="trending-card">
+                            <div class="trending-img">
+                                <img src="images/trending1.jpg" alt="Immune Boosting Herbs">
+                            </div>
+                            <div class="trending-content">
+                                <h3>Immune Boosting Herbs</h3>
+                                <p>Discover the top 5 herbs that can naturally strengthen your immune system and help you stay healthy year-round.</p>
+                                <a href="trending1.html" class="trending-btn">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="trending-slide">
+                        <div class="trending-card">
+                            <div class="trending-img">
+                                <img src="images/trending2.jpg" alt="Natural Sleep Remedies">
+                            </div>
+                            <div class="trending-content">
+                                <h3>Natural Sleep Remedies</h3>
+                                <p>Struggling with sleep? Learn about herbal teas, essential oils, and bedtime rituals that promote deep, restorative sleep.</p>
+                                <a href="trending2.html" class="trending-btn">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="trending-slide">
+                        <div class="trending-card">
+                            <div class="trending-img">
+                                <img src="images/trending3.jpg" alt="Stress Relief Techniques">
+                            </div>
+                            <div class="trending-content">
+                                <h3>Stress Relief Techniques</h3>
+                                <p>Explore ancient and modern techniques for managing stress, including adaptogenic herbs and mindfulness practices.</p>
+                                <a href="trending3.html" class="trending-btn">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-arrows">
+                    <div class="arrow prev">❮</div>
+                    <div class="arrow next">❯</div>
+                </div>
+                
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <h2 class="section-title">Unique Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="images/lunar-icon.png" alt="Lunar Remedies">
+                    </div>
+                    <h3>Lunar-Based Remedies</h3>
+                    <p>Discover how the moon phases affect our bodies and which herbs are most potent during different lunar cycles.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="images/emergency-icon.png" alt="Emergency Herbal Aid">
+                    </div>
+                    <h3>Emergency Herbal Aid</h3>
+                    <p>Quick access to natural first aid remedies for common emergencies and minor ailments.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="images/sound-icon.png" alt="Sound Healing">
+                    </div>
+                    <h3>Sound Healing</h3>
+                    <p>Experience the therapeutic effects of sound frequencies with our curated collection of healing tones.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="images/horoscope-icon.png" alt="Herbal Horoscope">
+                    </div>
+                    <h3>Herbal Horoscope</h3>
+                    <p>Find out which herbs and natural remedies align with your zodiac sign for personalized wellness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="testimonials-slider">
+                <div class="testimonials-track">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-img">
+                                <img src="images/testimonial1.jpg" alt="Sarah Johnson">
+                            </div>
+                            <p class="testimonial-text">"The herbal sleep remedy guide completely transformed my nights. After years of insomnia, I'm finally getting restful sleep using natural methods."</p>
+                            <p class="testimonial-name">Sarah Johnson</p>
+                            <p class="testimonial-role">Yoga Instructor</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-img">
+                                <img src="images/testimonial2.jpg" alt="Michael Chen">
+                            </div>
+                            <p class="testimonial-text">"The emergency herbal guide helped me treat my daughter's fever naturally when we were camping far from medical help. Invaluable resource!"</p>
+                            <p class="testimonial-name">Michael Chen</p>
+                            <p class="testimonial-role">Father & Outdoor Enthusiast</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-img">
+                                <img src="images/testimonial3.jpg" alt="Elena Rodriguez">
+                            </div>
+                            <p class="testimonial-text">"The holistic approach to anxiety management has been life-changing. The combination of herbs and mindfulness techniques works better than anything else I've tried."</p>
+                            <p class="testimonial-name">Elena Rodriguez</p>
+                            <p class="testimonial-role">Graphic Designer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="newsletter-container">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to our newsletter for the latest natural remedies, seasonal wellness tips, and exclusive herbal guides.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Natural Remedies</h3>
+                <p>Your trusted source for holistic wellness and natural healing solutions.</p>
+                <div class="social-icons">
+                    <a href="#"><span>Facebook</span></a>
+                    <a href="#"><span>Instagram</span></a>
+                    <a href="#"><span>Twitter</span></a>
+                    <a href="#"><span>Pinterest</span></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="findremedies.html">Find Remedies</a>
+                <a href="emergencyhelp.html">Emergency Help</a>
+                <a href="herbalguide.html">Herbal Guide</a>
+                <a href="chat.php">Chat</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <a href="diet.html">Diet & Nutrition</a>
+                <a href="fitness.html">Fitness & Movement</a>
+                <a href="holistic.html">Holistic Practices</a>
+                <a href="healthyage.html">Healthy Aging</a>
+                <a href="mental.html">Mental Wellness</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@naturalremedies.com</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Address: 123 Herbal Way, Wellness City</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Natural Remedies & Holistic Wellness. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Lunar Widget -->
+    <div class="lunar-widget">
+        <div class="lunar-toggle">🌙</div>
+        <div class="lunar-header">
+            <div class="lunar-icon">🌓</div>
+            <div class="lunar-title">Lunar Remedies</div>
+        </div>
+        <div class="lunar-phase">Current Phase: Waxing Crescent</div>
+        <div class="lunar-remedy">
+            <div class="lunar-remedy-title">Recommended Herbs:</div>
+            <p>Ginger, Echinacea, and Lemon Balm are particularly potent during this lunar phase.</p>
+        </div>
+        <div class="lunar-remedy">
+            <div class="lunar-remedy-title">Wellness Tip:</div>
+            <p>Start new health routines during this growth phase for better results.</p>
+        </div>
+    </div>
+    
+    <!-- Emergency Widget -->
+    <div class="emergency-widget">
+        <div class="emergency-btn">🚑</div>
+    </div>
+    
+    <div class="emergency-popup">
+        <div class="emergency-content">
+            <button class="close-popup">×</button>
+            <h3 class="emergency-title">Emergency Herbal Aid</h3>
+            <div class="emergency-options">
+                <div class="emergency-option" data-emergency="burns">
+                    <img src="images/burn-icon.png" alt="Burns">
+                    <p>Burns</p>
+                </div>
+                <div class="emergency-option" data-emergency="cuts">
+                    <img src="images/cut-icon.png" alt="Cuts & Bleeding">
+                    <p>Cuts & Bleeding</p>
+                </div>
+                <div class="emergency-option" data-emergency="bites">
+                    <img src="images/bite-icon.png" alt="Insect Bites">
+                    <p>Insect Bites</p>
+                </div>
+                <div class="emergency-option" data-emergency="headache">
+                    <img src="images/headache-icon.png" alt="Headache">
+                    <p>Headache</p>
+                </div>
+                <div class="emergency-option" data-emergency="nausea">
+                    <img src="images/nausea-icon.png" alt="Nausea">
+                    <p>Nausea</p>
+                </div>
+                <div class="emergency-option" data-emergency="fever">
+                    <img src="images/fever-icon.png" alt="Fever">
+                    <p>Fever</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sound Healing Player -->
+    <div class="sound-player">
+        <button class="sound-btn play-pause">▶</button>
+        <span class="sound-title">Healing Meditation</span>
+        <input type="range" class="sound-volume" min="0" max="100" value="50">
+    </div>
+    
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Trending slider functionality
+        const trendingTrack = document.querySelector('.trending-track');
+        const trendingSlides = document.querySelectorAll('.trending-slide');
+        const trendingDots = document.querySelectorAll('.trending-slider .slider-dot');
+        const prevBtn = document.querySelector('.trending-slider .prev');
+        const nextBtn = document.querySelector('.trending-slider .next');
+        
+        let trendingIndex = 0;
+        const slideWidth = 100; // 100%
+        
+        // Initialize slider
+        function initTrendingSlider() {
+            trendingTrack.style.transform = `translateX(-${trendingIndex * slideWidth}%)`;
+            updateTrendingDots();
+        }
+        
+        // Update active dot
+        function updateTrendingDots() {
+            trendingDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === trendingIndex);
+            });
+        }
+        
+        // Next slide
+        function nextTrendingSlide() {
+            trendingIndex = (trendingIndex + 1) % trendingSlides.length;
+            initTrendingSlider();
+        }
+        
+        // Previous slide
+        function prevTrendingSlide() {
+            trendingIndex = (trendingIndex - 1 + trendingSlides.length) % trendingSlides.length;
+            initTrendingSlider();
+        }
+        
+        // Event listeners
+        nextBtn.addEventListener('click', nextTrendingSlide);
+        prevBtn.addEventListener('click', prevTrendingSlide);
+        
+        trendingDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                trendingIndex = index;
+                initTrendingSlider();
+            });
+        });
+        
+        // Auto slide
+        let trendingInterval = setInterval(nextTrendingSlide, 5000);
+        
+        // Pause auto slide on hover
+        document.querySelector('.trending-slider').addEventListener('mouseenter', () => {
+            clearInterval(trendingInterval);
+        });
+        
+        document.querySelector('.trending-slider').addEventListener('mouseleave', () => {
+            trendingInterval = setInterval(nextTrendingSlide, 5000);
+        });
+        
+        // Testimonials slider functionality
+        const testimonialTrack = document.querySelector('.testimonials-track');
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const testimonialDots = document.querySelectorAll('.testimonials-slider .slider-dot');
+        
+        let testimonialIndex = 0;
+        
+        // Initialize slider
+        function initTestimonialSlider() {
+            testimonialTrack.style.transform = `translateX(-${testimonialIndex * slideWidth}%)`;
+            updateTestimonialDots();
+        }
+        
+        // Update active dot
+        function updateTestimonialDots() {
+            testimonialDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === testimonialIndex);
+            });
+        }
+        
+        // Event listeners
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                testimonialIndex = index;
+                initTestimonialSlider();
+            });
+        });
+        
+        // Auto slide
+        let testimonialInterval = setInterval(() => {
+            testimonialIndex = (testimonialIndex + 1) % testimonialSlides.length;
+            initTestimonialSlider();
+        }, 6000);
+        
+        // Lunar widget functionality
+        const lunarWidget = document.querySelector('.lunar-widget');
+        const lunarToggle = document.querySelector('.lunar-toggle');
+        
+        lunarToggle.addEventListener('click', () => {
+            lunarWidget.classList.toggle('active');
+        });
+        
+        // Emergency widget functionality
+        const emergencyBtn = document.querySelector('.emergency-btn');
+        const emergencyPopup = document.querySelector('.emergency-popup');
+        const closePopup = document.querySelector('.close-popup');
+        
+        emergencyBtn.addEventListener('click', () => {
+            emergencyPopup.classList.add('active');
+        });
+        
+        closePopup.addEventListener('click', () => {
+            emergencyPopup.classList.remove('active');
+        });
+        
+        // Close popup when clicking outside
+        emergencyPopup.addEventListener('click', (e) => {
+            if (e.target === emergencyPopup) {
+                emergencyPopup.classList.remove('active');
+            }
+        });
+        
+        // Sound player functionality
+        const playPauseBtn = document.querySelector('.play-pause');
+        const volumeSlider = document.querySelector('.sound-volume');
+        let audio = new Audio('sounds/healing-meditation.mp3');
+        let isPlaying = false;
+        
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                playPauseBtn.textContent = '▶';
+            } else {
+                audio.play();
+                playPauseBtn.textContent = '⏸';
+            }
+            isPlaying = !isPlaying;
+        });
+        
+        volumeSlider.addEventListener('input', () => {
+            audio.volume = volumeSlider.value / 100;
+        });
+        
+        // Initialize sliders
+        initTrendingSlider();
+        initTestimonialSlider();
+        
+        // Update lunar widget based on actual moon phase
+        function updateLunarWidget() {
+            // This would normally fetch the current moon phase from an API
+            // For demo purposes, we'll use a static phase
+            const phases = [
+                { name: 'New Moon', icon: '🌑', herbs: 'Jasmine, Mugwort, and Chamomile', tip: 'Focus on rest and setting intentions for new health goals.' },
+                { name: 'Waxing Crescent', icon: '🌒', herbs: 'Ginger, Echinacea, and Lemon Balm', tip: 'Start new health routines during this growth phase for better results.' },
+                { name: 'First Quarter', icon: '🌓', herbs: 'Nettle, Dandelion, and Burdock Root', tip: 'Good time for detoxification and cleansing practices.' },
+                { name: 'Waxing Gibbous', icon: '🌔', herbs: 'Rosemary, Sage, and Thyme', tip: 'Enhance existing health practices and strengthen immune system.' },
+                { name: 'Full Moon', icon: '🌕', herbs: 'Lavender, Valerian, and Passionflower', tip: 'Focus on relaxation and stress relief as energies are high.' },
+                { name: 'Waning Gibbous', icon: '🌖', herbs: 'Peppermint, Eucalyptus, and Tea Tree', tip: 'Good time for respiratory health and clearing congestion.' },
+                { name: 'Last Quarter', icon: '🌗', herbs: 'Milk Thistle, Turmeric, and Ginger', tip: 'Focus on liver health and releasing toxins.' },
+                { name: 'Waning Crescent', icon: '🌘', herbs: 'Chamomile, Skullcap, and Catnip', tip: 'Prioritize rest and prepare for the new cycle.' }
+            ];
+            
+            // Get random phase for demo
+            const currentPhase = phases[Math.floor(Math.random() * phases.length)];
+            
+            document.querySelector('.lunar-icon').textContent = currentPhase.icon;
+            document.querySelector('.lunar-phase').textContent = `Current Phase: ${currentPhase.name}`;
+            document.querySelector('.lunar-remedy:nth-child(3) p').textContent = currentPhase.herbs;
+            document.querySelector('.lunar-remedy:nth-child(4) p').textContent = currentPhase.tip;
+        }
+        
+        updateLunarWidget();
+    </script>
+</body>
+</html>
